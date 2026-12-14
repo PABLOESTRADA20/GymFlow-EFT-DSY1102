@@ -122,7 +122,7 @@ El artefacto se genera en `target/`. Para ejecutar una aplicación JavaFX modula
 ## 6. Pruebas
 
 ```bash
-# Pruebas unitarias (validaciones, modelo y polimorfismo)
+# Pruebas unitarias (validaciones, modelo, polimorfismo y CSV)
 mvnw.cmd test
 ```
 
@@ -147,7 +147,9 @@ GimnasioFT/
 │   ├── MER.md                       Modelo Entidad-Relación y normalización
 │   ├── DIAGRAMA-CLASES.md           Diagrama de clases
 │   ├── CHECKLIST.md                 Trazabilidad con la pauta de evaluación
-│   └── GUIA-DEFENSA.md              Guion de presentación y preguntas frecuentes
+│   ├── GUIA-DEFENSA.md              Guion completo de la defensa oral
+│   ├── PREGUNTAS-DEFENSA.md         Banco de 60 preguntas y respuestas
+│   └── CHEATSHEET-DEFENSA.md        Resumen de una página para imprimir
 ├── src/main/java/
 │   ├── module-info.java             Módulo JavaFX (opens/exports)
 │   └── cl/duoc/gimnasio/
@@ -208,6 +210,7 @@ Los RUT de prueba son válidos y pueden utilizarse para demostrar las validacion
 - Si XAMPP usa el puerto `3307`, cambia `db.url` en `db.properties`.
 - Revisa [docs/CHECKLIST.md](docs/CHECKLIST.md) para ver el mapeo punto por punto con la pauta.
 - Sigue [docs/GUIA-DEFENSA.md](docs/GUIA-DEFENSA.md) para el recorrido de la demo.
+- Practica con [docs/PREGUNTAS-DEFENSA.md](docs/PREGUNTAS-DEFENSA.md) y lleva [docs/CHEATSHEET-DEFENSA.md](docs/CHEATSHEET-DEFENSA.md) a la defensa.
 
 ---
 

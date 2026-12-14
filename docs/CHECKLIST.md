@@ -78,7 +78,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Pruebas unitarias | ✅ | `ValidadorTest` (20 casos), `MembresiaTest` (4 casos). |
+| Pruebas unitarias | ✅ | `ValidadorTest` (20 casos), `MembresiaTest` (4 casos), `ReportesCsvTest` (6 casos). |
 | Prueba de integración | ✅ | `RepositorySmokeTest` con `-Ddb.test=true`. |
 | Smoke test de vistas FXML | ✅ | `FxmlSmokeTest` con `-Djavafx.test=true`. |
 | Código comentado | ✅ | Javadoc en clases y métodos relevantes. |
@@ -91,7 +91,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 | Repositorio Git | ✅ | Historial con commits descriptivos y rama de funcionalidad fusionada. |
 | ZIP con historial `.git` | ✅ | Archivo `GymFlow-EFT-DSY1102.zip` generado al finalizar. |
 | README | ✅ | `README.md` con instalación, configuración y ejecución. |
-| Guía de defensa | ✅ | `docs/GUIA-DEFENSA.md`. |
+| Guía de defensa | ✅ | `docs/GUIA-DEFENSA.md`, `docs/PREGUNTAS-DEFENSA.md` y `docs/CHEATSHEET-DEFENSA.md`. |
 
 ## 9. Comandos de verificación rápida
 
