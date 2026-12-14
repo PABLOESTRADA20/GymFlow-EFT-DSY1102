@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.gimnasio.controller.MainController"
+            prefWidth="1280" prefHeight="800"
+            stylesheets="@../css/styles.css"
+            styleClass="root-pane">
+
+    <left>
+        <VBox prefWidth="230" spacing="6" styleClass="sidebar">
+            <padding>
+                <Insets top="24" right="14" bottom="18" left="14"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="brand">
+                <Label text="G" styleClass="brand-icon"/>
+                <VBox spacing="1">
+                    <Label text="GYMFLOW" styleClass="brand-title"/>
+                    <Label text="Gestión de gimnasio" styleClass="brand-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MENÚ PRINCIPAL" styleClass="menu-label">
+                <VBox.margin>
+                    <Insets top="22" bottom="6" left="10"/>
+                </VBox.margin>
+            </Label>
+
+            <Button fx:id="btnInicio" text="Inicio" maxWidth="Infinity"
+                    alignment="CENTER_LEFT" styleClass="nav-button" onAction="#mostrarInicio"/>
+            <Button fx:id="btnSocios" text="Socios" maxWidth="Infinity"
+                    alignment="CENTER_LEFT" styleClass="nav-button" onAction="#mostrarSocios"/>
+            <Button fx:id="btnMembresias" text="Membresías" maxWidth="Infinity"
+                    alignment="CENTER_LEFT" styleClass="nav-button" onAction="#mostrarMembresias"/>
+            <Button fx:id="btnPagos" text="Pagos" maxWidth="Infinity"
+                    alignment="CENTER_LEFT" styleClass="nav-button" onAction="#mostrarPagos"/>
+            <Button fx:id="btnEntrenadores" text="Entrenadores" maxWidth="Infinity"
+                    alignment="CENTER_LEFT" styleClass="nav-button" onAction="#mostrarEntrenadores"/>
+            <Button fx:id="btnReportes" text="Reportes" maxWidth="Infinity"
+                    alignment="CENTER_LEFT" styleClass="nav-button" onAction="#mostrarReportes"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="2" styleClass="sidebar-footer">
+                <Label text="Administrador" styleClass="user-name"/>
+                <Label text="Sesión local" styleClass="user-role"/>
+            </VBox>
+            <Button text="Salir" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    styleClass="nav-button, nav-button-salir" onAction="#salir"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+                <padding>
+                    <Insets top="16" right="28" bottom="16" left="28"/>
+                </padding>
+                <VBox spacing="2">
+                    <Label fx:id="lblTitulo" text="Panel de control" styleClass="page-title"/>
+                    <Label fx:id="lblSubtitulo" text="Resumen general del gimnasio" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblFecha" text="Fecha" styleClass="date-label"/>
+            </HBox>
+
+            <StackPane fx:id="contenido" VBox.vgrow="ALWAYS" styleClass="content">
+                <padding>
+                    <Insets top="20" right="24" bottom="20" left="24"/>
+                </padding>
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

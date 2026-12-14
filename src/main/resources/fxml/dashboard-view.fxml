@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.gimnasio.controller.DashboardController"
+            fitToWidth="true" styleClass="scroll-pane">
+    <content>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="4" right="4" bottom="4" left="4"/>
+            </padding>
+
+            <Label text="Resumen de hoy" styleClass="section-title"/>
+
+            <HBox spacing="16">
+                <VBox styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="SOCIOS REGISTRADOS" styleClass="card-title"/>
+                    <Label fx:id="lblTotalSocios" text="0" styleClass="card-value"/>
+                    <Label text="Total en el sistema" styleClass="card-desc"/>
+                </VBox>
+                <VBox styleClass="card, card-accent-green" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="SOCIOS ACTIVOS" styleClass="card-title"/>
+                    <Label fx:id="lblSociosActivos" text="0" styleClass="card-value"/>
+                    <Label text="Con membresía vigente" styleClass="card-desc"/>
+                </VBox>
+                <VBox styleClass="card, card-accent-orange" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="INGRESOS DEL MES" styleClass="card-title"/>
+                    <Label fx:id="lblIngresosMes" text="\$0" styleClass="card-value"/>
+                    <Label text="Pagos recibidos" styleClass="card-desc"/>
+                </VBox>
+                <VBox styleClass="card, card-accent-red" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="POR VENCER" styleClass="card-title"/>
+                    <Label fx:id="lblPorVencer" text="0" styleClass="card-value"/>
+                    <Label text="Próximos 30 días" styleClass="card-desc"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="16" prefHeight="390">
+                <VBox styleClass="panel" HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="10">
+                    <Label text="Próximos vencimientos" styleClass="panel-title"/>
+                    <TableView fx:id="tblVencimientos" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="colSocio" text="Socio" prefWidth="190"/>
+                            <TableColumn fx:id="colMembresia" text="Membresía" prefWidth="150"/>
+                            <TableColumn fx:id="colVence" text="Vence" prefWidth="100"/>
+                            <TableColumn fx:id="colDias" text="Días" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox styleClass="panel" HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="10">
+                    <Label text="Últimos pagos" styleClass="panel-title"/>
+                    <TableView fx:id="tblUltimosPagos" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="colPagoSocio" text="Socio" prefWidth="190"/>
+                            <TableColumn fx:id="colPagoMonto" text="Monto" prefWidth="110"/>
+                            <TableColumn fx:id="colPagoFecha" text="Fecha" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>
