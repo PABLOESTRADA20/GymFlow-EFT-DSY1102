@@ -78,6 +78,7 @@ Mostrar `database/gimnasio_db.sql` y `docs/MER.md`.
 6. **Reportes**:
    - Cambiar el selector de días (15/30/60) y mostrar cómo se recalculan los socios por vencer.
    - Mostrar ingresos agrupados por mes.
+   - Exportar el reporte visible a CSV y comentar el formato (separador `;` y BOM UTF-8 para Excel).
 
 ### 2.5 Código clave (2 minutos)
 

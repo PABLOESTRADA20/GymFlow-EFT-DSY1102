@@ -118,4 +118,5 @@ mvnw.cmd javafx:run
 5. Editar una membresía y mostrar el cálculo automático del precio.
 6. Registrar un pago y verlo reflejado en la tabla y en reportes.
 7. Abrir reportes y cambiar los días de vencimiento.
-8. Mostrar en el código: `Persona`/`Membresia`, un DAO con `PreparedStatement`, `GimnasioRepository` y `module-info.java`.
+8. Exportar un reporte a CSV y abrir el archivo en Excel.
+9. Mostrar en el código: `Persona`/`Membresia`, un DAO con `PreparedStatement`, `GimnasioRepository` y `module-info.java`.

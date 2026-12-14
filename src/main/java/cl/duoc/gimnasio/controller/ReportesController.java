@@ -14,9 +14,17 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.stage.FileChooser;
+import javafx.stage.Window;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.List;
 
 /**
@@ -37,6 +45,8 @@ public class ReportesController implements RepositoryAware, Cargable {
     private Label lblTotalAsistencias;
     @FXML
     private ComboBox<Integer> cmbDias;
+    @FXML
+    private TabPane tabReportes;
 
     @FXML
     private TableView<ReporteMembresia> tblPorMembresia;
@@ -176,5 +186,94 @@ public class ReportesController implements RepositoryAware, Cargable {
     @FXML
     private void actualizar() {
         cargarDatos();
+    }
+
+    /**
+     * Exporta la tabla del reporte seleccionado a un archivo CSV separado por
+     * punto y coma, con BOM UTF-8 para que Excel reconozca los acentos.
+     */
+    @FXML
+    private void exportarCsv() {
+        TableView<?> tabla = tablaActiva();
+        if (tabla == null || tabla.getItems().isEmpty()) {
+            Alertas.advertencia("Sin datos",
+                    "El reporte seleccionado no tiene datos para exportar.");
+            return;
+        }
+
+        FileChooser selector = new FileChooser();
+        selector.setTitle("Exportar reporte a CSV");
+        selector.setInitialFileName(nombreReporteActivo() + ".csv");
+        selector.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Archivo CSV (*.csv)", "*.csv"));
+
+        Window ventana = tabReportes.getScene() == null
+                ? null : tabReportes.getScene().getWindow();
+        File destino = selector.showSaveDialog(ventana);
+        if (destino == null) {
+            return;
+        }
+
+        try (BufferedWriter escritor = Files.newBufferedWriter(
+                destino.toPath(), StandardCharsets.UTF_8)) {
+            escritor.write('\uFEFF');
+            escribirFila(escritor, tabla, -1);
+            for (int fila = 0; fila < tabla.getItems().size(); fila++) {
+                escribirFila(escritor, tabla, fila);
+            }
+            Alertas.info("Reporte exportado",
+                    "El archivo se guardó correctamente en:\n" + destino.getAbsolutePath());
+        } catch (IOException e) {
+            Alertas.error("Error al exportar",
+                    "No se pudo escribir el archivo CSV.\n" + e.getMessage());
+        }
+    }
+
+    private TableView<?> tablaActiva() {
+        return switch (tabReportes.getSelectionModel().getSelectedIndex()) {
+            case 0 -> tblPorMembresia;
+            case 1 -> tblIngresos;
+            case 2 -> tblPorVencer;
+            case 3 -> tblAsistencias;
+            default -> null;
+        };
+    }
+
+    private String nombreReporteActivo() {
+        return switch (tabReportes.getSelectionModel().getSelectedIndex()) {
+            case 0 -> "socios-por-membresia";
+            case 1 -> "ingresos-por-mes";
+            case 2 -> "membresias-por-vencer";
+            case 3 -> "asistencias";
+            default -> "reporte";
+        };
+    }
+
+    private void escribirFila(BufferedWriter escritor, TableView<?> tabla, int fila)
+            throws IOException {
+        StringBuilder linea = new StringBuilder();
+        for (int columna = 0; columna < tabla.getColumns().size(); columna++) {
+            TableColumn<?, ?> col = tabla.getColumns().get(columna);
+            Object valor = fila < 0 ? col.getText() : col.getCellData(fila);
+            if (columna > 0) {
+                linea.append(';');
+            }
+            linea.append(escaparCsv(valor == null ? "" : valor.toString()));
+        }
+        escritor.write(linea.toString());
+        escritor.newLine();
+    }
+
+    /**
+     * Protege los valores que contienen el separador, comillas o saltos de
+     * línea para que el CSV se mantenga válido.
+     */
+    static String escaparCsv(String valor) {
+        String texto = valor == null ? "" : valor;
+        if (texto.contains(";") || texto.contains("\"")
+                || texto.contains("\n") || texto.contains("\r")) {
+            return '"' + texto.replace("\"", "\"\"") + '"';
+        }
+        return texto;
     }
 }

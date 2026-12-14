@@ -25,12 +25,13 @@
         <Region HBox.hgrow="ALWAYS"/>
         <Label text="Días:" styleClass="form-label"/>
         <ComboBox fx:id="cmbDias" prefWidth="85" styleClass="combo-box"/>
+        <Button text="Exportar CSV" styleClass="secondary-button" onAction="#exportarCsv"/>
         <Button text="Actualizar" styleClass="secondary-button" onAction="#actualizar"/>
     </HBox>
 
     <Label fx:id="lblResumenGeneral" text="Sin datos" styleClass="report-summary"/>
 
-    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE" styleClass="report-tabs">
+    <TabPane fx:id="tabReportes" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE" styleClass="report-tabs">
         <Tab text="Socios por membresía">
             <VBox spacing="8">
                 <TableView fx:id="tblPorMembresia" VBox.vgrow="ALWAYS" styleClass="data-table">
