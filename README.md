@@ -18,6 +18,7 @@ Aplicación de escritorio desarrollada en **Java 21 + JavaFX 21** para la Evalua
   - Ingresos agrupados por mes.
   - Socios con membresía por vencer (15, 30 o 60 días).
   - Historial de asistencias.
+  - Exportación del reporte visible a **CSV** compatible con Excel.
 - **Validaciones** de RUT chileno (módulo 11), email, teléfono, fechas y montos.
 - **Manejo de errores** con excepciones personalizadas y alertas JavaFX.
 
@@ -210,7 +211,22 @@ Los RUT de prueba son válidos y pueden utilizarse para demostrar las validacion
 
 ---
 
-## 11. Contexto académico
+## 11. Flujo de trabajo Git
+
+- `main`: rama estable con la entrega final (tag `v1.0.0`).
+- `feature/exportar-reportes`: rama de la exportación CSV, integrada con `merge --no-ff`.
+- Historial con commits convencionales (`feat`, `test`, `docs`, `chore`).
+
+Para revisar el historial y las ramas:
+
+```bash
+git log --oneline --graph --all
+git branch -a
+```
+
+---
+
+## 12. Contexto académico
 
 - Asignatura: **DSY1102 - Desarrollo de Software**
 - Evaluación: **Final Transversal (EFT)**
