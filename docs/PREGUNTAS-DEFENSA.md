@@ -206,11 +206,11 @@ XAMPP levanta MariaDB, y el driver `mariadb-java-client` es el recomendado para 
 
 ### 43. ¿Cómo pruebas la base de datos?
 
-Con `RepositorySmokeTest`, habilitado con `-Ddb.test=true`. Lista socios, membresías, pagos y asistencias, y genera los reportes contra la base real. Verifica lectura y agregaciones; no inserta ni borra datos. Las pruebas unitarias no dependen de la base.
+Con `RepositorySmokeTest`, habilitado con `-Ddb.test=true`. Lista socios, membresías, pagos y asistencias, y genera los reportes contra la base real. Verifica lectura y agregaciones; no inserta ni borra datos. Las pruebas unitarias no dependen de la base; el repositorio también se prueba con DAOs en memoria.
 
 ### 44. ¿Cuántos commits, ramas y tags tiene el repositorio?
 
-**17 commits** en `main`, una rama `feature/exportar-reportes` con tres commits, fusionada con `merge --no-ff`, y el tag `v1.0.0`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación.
+**19 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y el tag `v1.0.0`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
 
 ### 45. ¿Qué contiene el ZIP de entrega?
 
@@ -221,10 +221,11 @@ La carpeta `GimnasioFT` con el proyecto Maven, el script SQL, la documentación,
 - `ValidadorTest`: 20 casos de RUT, email, teléfono, nombres y montos.
 - `MembresiaTest`: 4 casos de duración, precio final y equivalente mensual.
 - `ReportesCsvTest`: 6 casos de escape de campos CSV.
+- `GimnasioRepositoryInyeccionTest`: 3 casos del repositorio con DAOs en memoria, sin base de datos.
 - `RepositorySmokeTest`: integración con la base real (lectura y reportes).
 - `FxmlSmokeTest`: carga las 11 vistas y sus controladores.
 
-Total: 32 pruebas. Las dos últimas están condicionadas por propiedades para no exigir base o entorno gráfico en cualquier máquina.
+Total: 35 pruebas (33 unitarias y 2 de integración opcionales). Las dos últimas están condicionadas por propiedades para no exigir base o entorno gráfico en cualquier máquina.
 
 ### 47. ¿Por qué Maven y el wrapper? ¿Cómo se ejecuta?
 
@@ -254,9 +255,9 @@ Responde con la verdad. La pauta prohíbe su uso y las consecuencias pueden ser 
 
 ## D. Preguntas “trampa” y de diseño
 
-### 53. El controlador crea `new GimnasioRepository()`, ¿no viola MVC?
+### 53. ¿Quién crea el repositorio y los DAO? ¿No viola MVC?
 
-No necesariamente. `MainController` es el punto de composición de la aplicación: crea el repositorio una vez y lo inyecta en las vistas. El controlador no conoce los DAO ni la `Connection`; solo usa la fachada. Para mayor testabilidad, podría inyectar el repositorio por constructor o usar un contenedor de dependencias.
+`MainController` no conoce las implementaciones: llama a `RepositoryFactory.crear()`. La factory es el punto de composición y la única clase que hace `new SocioDAOImpl()`. El controlador depende de `GimnasioRepository`, y el repositorio depende de las interfaces DAO. En pruebas se construye con DAOs en memoria. Eso reduce el acoplamiento y mantiene el patrón Repository.
 
 ### 54. ¿El Repository no se convierte en un “God object”?
 

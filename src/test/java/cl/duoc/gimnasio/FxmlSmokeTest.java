@@ -3,6 +3,7 @@ package cl.duoc.gimnasio;
 import cl.duoc.gimnasio.controller.Cargable;
 import cl.duoc.gimnasio.controller.RepositoryAware;
 import cl.duoc.gimnasio.repository.GimnasioRepository;
+import cl.duoc.gimnasio.repository.RepositoryFactory;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -69,7 +70,7 @@ class FxmlSmokeTest {
 
         Platform.runLater(() -> {
             try {
-                GimnasioRepository repository = new GimnasioRepository();
+                GimnasioRepository repository = RepositoryFactory.crear();
                 for (String ruta : VISTAS) {
                     FXMLLoader loader = new FXMLLoader(FxmlSmokeTest.class.getResource(ruta));
                     Parent root = loader.load();

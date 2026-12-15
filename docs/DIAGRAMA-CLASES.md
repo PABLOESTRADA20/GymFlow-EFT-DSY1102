@@ -114,6 +114,7 @@ classDiagram
     class EntrenadorDAOImpl
     class AsistenciaDAOImpl
     class GimnasioRepository
+    class RepositoryFactory
     class DatabaseConnection
 
     GenericDAO <|.. SocioDAO
@@ -133,6 +134,12 @@ classDiagram
     GimnasioRepository --> PagoDAO
     GimnasioRepository --> EntrenadorDAO
     GimnasioRepository --> AsistenciaDAO
+    RepositoryFactory ..> GimnasioRepository : crea
+    RepositoryFactory ..> SocioDAOImpl : instancia
+    RepositoryFactory ..> MembresiaDAOImpl : instancia
+    RepositoryFactory ..> PagoDAOImpl : instancia
+    RepositoryFactory ..> EntrenadorDAOImpl : instancia
+    RepositoryFactory ..> AsistenciaDAOImpl : instancia
     SocioDAOImpl --> DatabaseConnection
     MembresiaDAOImpl --> DatabaseConnection
     PagoDAOImpl --> DatabaseConnection
@@ -200,7 +207,8 @@ classDiagram
 1. **Herencia**: `Persona` y `Membresia` son abstractas. `Socio` y `Entrenador` heredan de `Persona`; `MembresiaMensual` y `MembresiaAnual` heredan de `Membresia`.
 2. **Polimorfismo**: el precio final, la duración, los beneficios y el vencimiento se resuelven mediante métodos sobrescritos, sin `if` por tipo en los controladores.
 3. **Interfaces**: `GenericDAO<T>` define el contrato CRUD; `RepositoryAware` y `Cargable` desacoplan la navegación y la carga de datos.
-4. **Repository**: los controladores nunca instancian DAOs ni usan JDBC directamente.
+4. **Repository**: los controladores nunca instancian DAOs ni usan JDBC directamente. `RepositoryFactory` es el único punto de composición; en pruebas se inyectan DAOs en memoria.
 5. **DAO**: cada implementación usa `PreparedStatement`, `try-with-resources` y mapeo explícito de `ResultSet`.
 6. **Excepciones**: `ValidacionException` para datos de entrada y `PersistenciaException` para errores de base de datos.
 7. **JavaFX**: vistas FXML con `fx:id` y `@FXML`, `ObservableList` con `FilteredList`/`SortedList` para filtros dinámicos y formularios modales para vistas secundarias.
+8. **Sustituibilidad**: los DAOs en memoria implementan las mismas interfaces que los JDBC, lo que permite probar el repositorio sin base de datos.
