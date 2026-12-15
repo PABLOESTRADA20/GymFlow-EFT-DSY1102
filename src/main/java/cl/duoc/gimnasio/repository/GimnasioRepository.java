@@ -5,11 +5,6 @@ import cl.duoc.gimnasio.dao.EntrenadorDAO;
 import cl.duoc.gimnasio.dao.MembresiaDAO;
 import cl.duoc.gimnasio.dao.PagoDAO;
 import cl.duoc.gimnasio.dao.SocioDAO;
-import cl.duoc.gimnasio.dao.impl.AsistenciaDAOImpl;
-import cl.duoc.gimnasio.dao.impl.EntrenadorDAOImpl;
-import cl.duoc.gimnasio.dao.impl.MembresiaDAOImpl;
-import cl.duoc.gimnasio.dao.impl.PagoDAOImpl;
-import cl.duoc.gimnasio.dao.impl.SocioDAOImpl;
 import cl.duoc.gimnasio.dto.ReporteIngresoMes;
 import cl.duoc.gimnasio.dto.ReporteMembresia;
 import cl.duoc.gimnasio.model.Asistencia;
@@ -31,7 +26,7 @@ import java.util.stream.Collectors;
 
 /**
  * Repositorio central. Los controladores solo interactúan con esta clase;
- * las implementaciones DAO quedan encapsuladas aquí.
+ * recibe las interfaces DAO y no conoce las implementaciones concretas.
  */
 public class GimnasioRepository {
 
@@ -41,13 +36,9 @@ public class GimnasioRepository {
     private final EntrenadorDAO entrenadorDAO;
     private final AsistenciaDAO asistenciaDAO;
 
-    public GimnasioRepository() {
-        this(new SocioDAOImpl(), new MembresiaDAOImpl(), new PagoDAOImpl(),
-                new EntrenadorDAOImpl(), new AsistenciaDAOImpl());
-    }
-
     /**
-     * Constructor con inyección de dependencias para pruebas o futuras implementaciones.
+     * Recibe las interfaces DAO ya construidas. La creación de las implementaciones
+     * concretas queda en {@link RepositoryFactory}, el único punto de composición.
      */
     public GimnasioRepository(SocioDAO socioDAO, MembresiaDAO membresiaDAO, PagoDAO pagoDAO,
                               EntrenadorDAO entrenadorDAO, AsistenciaDAO asistenciaDAO) {

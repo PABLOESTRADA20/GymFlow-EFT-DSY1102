@@ -93,13 +93,13 @@ Si algo falla, **no te disculpes tres veces ni reinicies todo**. Di: “Voy a mo
 
 > “La arquitectura sigue el flujo **vista → controlador → repositorio → DAO → JDBC → base de datos**.
 >
-> La **vista** son 11 archivos FXML con `fx:id` y `onAction`. El **controlador** captura eventos, valida, actualiza la tabla y abre formularios modales. El **repositorio** es la única puerta que tienen los controladores hacia los datos. Los **DAO** contienen el SQL y el mapeo del `ResultSet`. Ningún controlador escribe SQL ni abre conexiones.”
+> La **vista** son 11 archivos FXML con `fx:id` y `onAction`. El **controlador** captura eventos, valida, actualiza la tabla y abre formularios modales. El **repositorio** es la única puerta que tienen los controladores hacia los datos y recibe los DAO por constructor; una **factory** los compone al arrancar. Los **DAO** contienen el SQL y el mapeo del `ResultSet`. Ningún controlador escribe SQL ni abre conexiones.”
 
 Señala en el IDE:
 
 - `model/`: `Persona` y `Membresia` son **abstractas**; `Socio` y `Entrenador` heredan de `Persona`; `MembresiaMensual` y `MembresiaAnual` heredan de `Membresia`.
 - `dao/`: `GenericDAO<T>` define el contrato CRUD; `SocioDAOImpl` lo implementa con JDBC.
-- `repository/`: `GimnasioRepository` encapsula los cinco DAO.
+- `repository/`: `GimnasioRepository` recibe los cinco DAO por constructor; `RepositoryFactory` es el único punto que crea las implementaciones.
 - `controller/`: `MainController` navega; `SociosController` filtra y abre el formulario.
 
 > “El polimorfismo se ve cuando el repositorio y los controladores trabajan con una referencia `Membresia` sin saber si es mensual o anual. Al llamar `calcularPrecioFinal()`, Java ejecuta la versión de la subclase. Lo mismo pasa con `Persona.getRol()` en `Socio` y `Entrenador`.”
@@ -126,7 +126,7 @@ Sigue el detalle del punto 4. Mientras haces clic, narra lo que estás demostran
 
 1. **`Membresia` + `MembresiaAnual`** (30 s): métodos abstractos y sobrescritura.
 2. **`SocioDAOImpl`** (40 s): `PreparedStatement`, `try-with-resources`, claves generadas.
-3. **`GimnasioRepository`** (30 s): interfaces DAO, inyección por constructor, reportes con streams.
+3. **`GimnasioRepository` + `RepositoryFactory`** (40 s): interfaces DAO, inyección por constructor, composición y reportes con streams.
 4. **`SociosController`** (40 s): `ObservableList`, `FilteredList`, `SortedList`, listener y formulario modal.
 
 Cierra con:
@@ -135,9 +135,9 @@ Cierra con:
 
 ### 3.6 Pruebas, Git y cierre (13:30–15:00)
 
-> “El proyecto incluye **32 pruebas**: 20 de validaciones, 4 del modelo de membresías, 6 del escape de CSV, una de integración contra la base real y una que carga los 11 FXML con sus controladores.
+> “El proyecto incluye **35 pruebas**: 20 de validaciones, 4 del modelo de membresías, 6 del escape de CSV, 3 del repositorio con DAOs en memoria, una de integración contra la base real y una que carga los 11 FXML con sus controladores.
 >
-> El repositorio tiene **17 commits**, una rama `feature/exportar-reportes` fusionada con `merge --no-ff` y el tag `v1.0.0`. El ZIP incluye la carpeta `.git`, el script SQL y la documentación, sin la carpeta `target`.
+> El repositorio público tiene **19 commits**, dos ramas de funcionalidad (`feature/exportar-reportes` y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y el tag `v1.0.0`. El ZIP incluye la carpeta `.git`, el script SQL y la documentación, sin la carpeta `target`.
 >
 > Como cierre: GymFlow cumple MVC, DAO/Repository, herencia, polimorfismo, interfaces, excepciones, colecciones tipadas, CRUD, filtros dinámicos, reportes y consultas parametrizadas. Quedo atento a sus preguntas.”
 
@@ -309,20 +309,31 @@ try (Connection conexion = DatabaseConnection.getConnection();
 **Archivo:** `repository/GimnasioRepository.java`.
 
 ```java
-private final SocioDAO socioDAO;
-private final MembresiaDAO membresiaDAO;
+public class GimnasioRepository {
+    private final SocioDAO socioDAO;
+    private final MembresiaDAO membresiaDAO;
+    // ...
 
-public GimnasioRepository() {
-    this(new SocioDAOImpl(), new MembresiaDAOImpl(), ...);
+    public GimnasioRepository(SocioDAO socioDAO, MembresiaDAO membresiaDAO, ...) {
+        this.socioDAO = socioDAO;
+        this.membresiaDAO = membresiaDAO;
+        // ...
+    }
 }
 
-public GimnasioRepository(SocioDAO socioDAO, MembresiaDAO membresiaDAO, ...) {
-    this.socioDAO = socioDAO;
-    this.membresiaDAO = membresiaDAO;
+public final class RepositoryFactory {
+    public static GimnasioRepository crear() {
+        return new GimnasioRepository(
+                new SocioDAOImpl(),
+                new MembresiaDAOImpl(),
+                new PagoDAOImpl(),
+                new EntrenadorDAOImpl(),
+                new AsistenciaDAOImpl());
+    }
 }
 ```
 
-**Qué decir:** “El repositorio depende de las **interfaces** DAO, no de las implementaciones. Eso permite inyectar mocks en pruebas o cambiar el motor sin tocar los controladores. Además centraliza reglas como la unicidad de RUT y los reportes con streams.”
+**Qué decir:** “El repositorio depende de las **interfaces** DAO, no de las implementaciones. `RepositoryFactory` es el único punto de composición: si mañana cambio a otro motor o a datos en memoria, solo cambio la factory. En las pruebas le paso DAOs en memoria y ejecuto las mismas reglas de negocio sin base de datos. Además el repositorio centraliza la unicidad de RUT y los reportes con streams.”
 
 ### 5.5 MVC, `ObservableList` y filtro
 
@@ -375,7 +386,7 @@ txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro(nue
 | IE 3.2.2 Conexión centralizada | `DatabaseConnection` | “Un solo punto de conexión y cierre de recursos.” |
 | IE 3.3.1 CRUD parametrizado | DAO | “`PreparedStatement`, mapeo de `ResultSet` y filas afectadas.” |
 | IE 3.4.1 DAO concreto / Repository | `GimnasioRepository` | “El repositorio depende de las interfaces, no de las implementaciones.” |
-| IE 3.6.1 Git | terminal | “17 commits, rama fusionada, `.gitignore` y tag.” |
+| IE 3.6.1 Git | terminal | “19 commits, dos ramas fusionadas, `.gitignore`, tag y repositorio público.” |
 
 ---
 
@@ -460,7 +471,7 @@ Login y roles, pool de conexiones, transacciones, `BigDecimal`, paginación, bor
 
 - [ ] La demo completa cabe en 10 minutos.
 - [ ] Sé explicar los 4 snippets sin leer.
-- [ ] Sé decir los números: 5 tablas, 11 FXML, 32 pruebas, 17 commits.
+- [ ] Sé decir los números: 5 tablas, 11 FXML, 35 pruebas, 19 commits y 2 ramas fusionadas.
 - [ ] Sé explicar 3FN sin mirar apuntes.
 - [ ] Sé diferenciar DAO, Repository y controlador.
 - [ ] Sé qué responder si la base falla.

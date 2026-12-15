@@ -1,6 +1,7 @@
 package cl.duoc.gimnasio.controller;
 
 import cl.duoc.gimnasio.repository.GimnasioRepository;
+import cl.duoc.gimnasio.repository.RepositoryFactory;
 import cl.duoc.gimnasio.util.Alertas;
 import cl.duoc.gimnasio.util.Formato;
 import javafx.application.Platform;
@@ -41,7 +42,7 @@ public class MainController {
     @FXML
     private Button btnReportes;
 
-    private final GimnasioRepository repository = new GimnasioRepository();
+    private final GimnasioRepository repository = RepositoryFactory.crear();
     private List<Button> botonesNavegacion;
 
     @FXML

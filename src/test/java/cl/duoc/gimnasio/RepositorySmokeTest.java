@@ -1,6 +1,7 @@
 package cl.duoc.gimnasio;
 
 import cl.duoc.gimnasio.repository.GimnasioRepository;
+import cl.duoc.gimnasio.repository.RepositoryFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
@@ -16,7 +17,7 @@ class RepositorySmokeTest {
 
     @Test
     void listaDatosYGeneraReportes() {
-        GimnasioRepository repository = new GimnasioRepository();
+        GimnasioRepository repository = RepositoryFactory.crear();
 
         var socios = repository.listarSocios();
         var membresias = repository.listarMembresias();

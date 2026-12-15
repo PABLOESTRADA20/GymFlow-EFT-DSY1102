@@ -25,6 +25,7 @@ mvnw.cmd clean test
 mvnw.cmd "-Ddb.test=true" test
 mvnw.cmd "-Djavafx.test=true" test
 mvnw.cmd clean verify
+mvnw.cmd clean verify "-Ddb.test=true" "-Djavafx.test=true"
 ```
 
 ## Archivos para tener abiertos
@@ -33,7 +34,7 @@ mvnw.cmd clean verify
 2. `model/Persona.java` + `model/Socio.java`
 3. `model/Membresia.java` + `model/MembresiaAnual.java`
 4. `dao/GenericDAO.java` + `dao/impl/SocioDAOImpl.java`
-5. `repository/GimnasioRepository.java`
+5. `repository/GimnasioRepository.java` + `RepositoryFactory.java`
 6. `controller/SociosController.java` + `SocioFormController.java`
 7. `database/gimnasio_db.sql`
 8. `docs/MER.md`
@@ -44,14 +45,14 @@ mvnw.cmd clean verify
 - **Herencia:** `Persona` → `Socio`/`Entrenador`; `Membresia` → `Mensual`/`Anual`.
 - **Polimorfismo:** `Membresia.calcularPrecioFinal()` se resuelve en la subclase.
 - **DAO:** contrato + implementación JDBC con `PreparedStatement` y `try-with-resources`.
-- **Repository:** fachada que encapsula los DAO; el controlador no escribe SQL.
+- **Repository:** fachada que recibe los DAO por constructor; la factory los compone. El controlador no escribe SQL.
 
 ## Números
 
 - **5** tablas: membresías, socios, entrenadores, pagos, asistencias.
 - **11** archivos FXML.
-- **32** pruebas (20 validador + 4 membresías + 6 CSV + 1 BD + 1 FXML).
-- **17** commits, 1 rama fusionada, tag `v1.0.0`.
+- **35** pruebas (20 validador + 4 membresías + 6 CSV + 3 inyección + 1 BD + 1 FXML).
+- **19** commits, 2 ramas fusionadas, tag `v1.0.0`.
 - **2** clases abstractas, **4** subclases, **5** DAO.
 
 ## Datos de la demo
@@ -86,4 +87,4 @@ mvnw.cmd clean verify
 
 ## Cierre
 
-> “GymFlow cumple MVC, DAO/Repository, herencia, polimorfismo, interfaces, excepciones, colecciones tipadas, CRUD, filtros dinámicos, reportes y consultas parametrizadas. Incluye 32 pruebas, documentación del MER y el historial Git completo. Quedo atento a sus preguntas.”
+> “GymFlow cumple MVC, DAO/Repository, herencia, polimorfismo, interfaces, excepciones, colecciones tipadas, CRUD, filtros dinámicos, reportes y consultas parametrizadas. Incluye 35 pruebas, documentación del MER, repositorio público en GitHub y el historial Git completo. Quedo atento a sus preguntas.”

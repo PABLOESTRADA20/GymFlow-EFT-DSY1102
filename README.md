@@ -82,6 +82,8 @@ db.password=
 
 La clase `DatabaseConnection` lee este archivo y centraliza la obtención de conexiones.
 
+> Si tu XAMPP usa otro puerto (por ejemplo, `3308`), cambia la URL a `jdbc:mariadb://localhost:3308/gimnasio_db`. El puerto por defecto de XAMPP es `3306`.
+
 ---
 
 ## 5. Ejecución
@@ -122,7 +124,7 @@ El artefacto se genera en `target/`. Para ejecutar una aplicación JavaFX modula
 ## 6. Pruebas
 
 ```bash
-# Pruebas unitarias (validaciones, modelo, polimorfismo y CSV)
+# Pruebas unitarias (validaciones, modelo, polimorfismo, CSV e inyección DAO)
 mvnw.cmd test
 ```
 
@@ -135,6 +137,8 @@ mvnw.cmd "-Djavafx.test=true" test      # carga todos los FXML y controladores
 
 En PowerShell los parámetros `-D` deben ir entre comillas para que no se interpreten como propiedades del shell.
 
+La suite completa suma **35 pruebas**: 33 unitarias (incluye 3 del repositorio con DAOs en memoria, sin base de datos) y 2 de integración opcionales.
+
 ---
 
 ## 7. Estructura del proyecto
@@ -146,6 +150,7 @@ GimnasioFT/
 ├── docs/
 │   ├── MER.md                       Modelo Entidad-Relación y normalización
 │   ├── DIAGRAMA-CLASES.md           Diagrama de clases
+│   ├── MIGRACION-ARCHIVO-BD.md      Comparación archivo → base de datos
 │   ├── CHECKLIST.md                 Trazabilidad con la pauta de evaluación
 │   ├── GUIA-DEFENSA.md              Guion completo de la defensa oral
 │   ├── PREGUNTAS-DEFENSA.md         Banco de 60 preguntas y respuestas
@@ -161,12 +166,15 @@ GimnasioFT/
 │       ├── dto/                     DTO de reportes
 │       ├── exception/               Excepciones personalizadas
 │       ├── model/                   Entidades, herencia, polimorfismo y enums
-│       ├── repository/              GimnasioRepository (fachada de datos)
+│       ├── repository/              GimnasioRepository + RepositoryFactory
 │       └── util/                    Formatos, validaciones y alertas
 ├── src/main/resources/
 │   ├── css/styles.css               Estilos de la interfaz
 │   ├── fxml/                        Vistas FXML
 │   └── db.properties                Configuración JDBC
+├── src/test/java/cl/duoc/gimnasio/
+│   ├── dao/memoria/                 DAOs en memoria para pruebas sin BD
+│   └── repository/                  Pruebas de inyección y reglas de negocio
 └── pom.xml
 ```
 
@@ -180,8 +188,9 @@ Vista FXML  →  Controlador  →  GimnasioRepository  →  DAO  →  JDBC  → 
 
 - **Vista (FXML):** define la interfaz y usa `fx:id` / `onAction`.
 - **Controlador:** recibe eventos, valida, transfiere datos a formularios secundarios y actualiza `ObservableList`.
-- **Repository:** única puerta de acceso a datos para los controladores; agrupa operaciones y reportes.
-- **DAO:** interfaz genérica + implementaciones JDBC; usa `PreparedStatement`, `try-with-resources` y `ResultSet`.
+- **Repository:** única puerta de acceso a datos para los controladores; recibe las interfaces DAO por constructor y agrupa operaciones y reportes.
+- **RepositoryFactory:** punto de composición; es la única clase que instancia las implementaciones JDBC.
+- **DAO:** interfaz genérica + implementaciones JDBC; usa `PreparedStatement`, `try-with-resources` y `ResultSet`. Las pruebas usan DAOs en memoria para validar la sustituibilidad.
 - **Modelo:** `Persona` y `Membresia` son abstractas; `Socio`/`Entrenador` y `MembresiaMensual`/`MembresiaAnual` aplican herencia y polimorfismo.
 - **Base de datos:** esquema normalizado (3FN) con claves foráneas, `UNIQUE`, `CHECK` e índices.
 
@@ -207,7 +216,7 @@ Los RUT de prueba son válidos y pueden utilizarse para demostrar las validacion
 
 - El proyecto **debe compilar** y conectarse a la base de datos para ser evaluado.
 - Importa `database/gimnasio_db.sql` antes de ejecutar.
-- Si XAMPP usa el puerto `3307`, cambia `db.url` en `db.properties`.
+- Si XAMPP usa otro puerto (por ejemplo, `3308`), cambia `db.url` en `db.properties`.
 - Revisa [docs/CHECKLIST.md](docs/CHECKLIST.md) para ver el mapeo punto por punto con la pauta.
 - Sigue [docs/GUIA-DEFENSA.md](docs/GUIA-DEFENSA.md) para el recorrido de la demo.
 - Practica con [docs/PREGUNTAS-DEFENSA.md](docs/PREGUNTAS-DEFENSA.md) y lleva [docs/CHEATSHEET-DEFENSA.md](docs/CHEATSHEET-DEFENSA.md) a la defensa.
@@ -218,6 +227,8 @@ Los RUT de prueba son válidos y pueden utilizarse para demostrar las validacion
 
 - `main`: rama estable con la entrega final (tag `v1.0.0`).
 - `feature/exportar-reportes`: rama de la exportación CSV, integrada con `merge --no-ff`.
+- `feature/inyeccion-dao`: rama de la inyección de DAOs, factory y pruebas en memoria, integrada con `merge --no-ff`.
+- Repositorio público: <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>.
 - Historial con commits convencionales (`feat`, `test`, `docs`, `chore`).
 
 Para revisar el historial y las ramas:

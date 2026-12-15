@@ -47,6 +47,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 | Restricciones de integridad | ✅ | `UNIQUE` en RUT, `CHECK` en enums y montos, `NOT NULL`. |
 | MER | ✅ | `docs/MER.md` con diagrama Mermaid y diccionario de datos. |
 | Datos de prueba | ✅ | 10 socios, 5 membresías, 4 entrenadores, 15 pagos, 12 asistencias. |
+| Migración archivo → base de datos | ✅ | `docs/MIGRACION-ARCHIVO-BD.md`: comparación, riesgos, mapeo y plan de migración; la sustitución se demuestra con DAOs en memoria. |
 
 ## 5. Acceso a datos
 
@@ -58,6 +59,8 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 | `try-with-resources` | ✅ | Conexiones, sentencias y `ResultSet` en todos los DAO. |
 | Patrón DAO | ✅ | Interfaces + implementaciones JDBC. |
 | Patrón Repository | ✅ | `GimnasioRepository` encapsula los DAO; los controladores solo usan el repositorio. |
+| Inyección de dependencias | ✅ | `GimnasioRepository` recibe las interfaces DAO; `RepositoryFactory` es el único punto que instancia las implementaciones JDBC. |
+| Segunda implementación DAO | ✅ | `src/test/java/cl/duoc/gimnasio/dao/memoria/` implementa los cinco DAO sin base de datos. |
 | CRUD completo | ✅ | Socios, membresías, pagos y entrenadores; asistencias con listado/registro y DAO completo. |
 
 ## 6. Interfaz y funcionalidades
@@ -78,9 +81,10 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Pruebas unitarias | ✅ | `ValidadorTest` (20 casos), `MembresiaTest` (4 casos), `ReportesCsvTest` (6 casos). |
+| Pruebas unitarias | ✅ | `ValidadorTest` (20), `MembresiaTest` (4), `ReportesCsvTest` (6) y `GimnasioRepositoryInyeccionTest` (3, con DAOs en memoria). |
 | Prueba de integración | ✅ | `RepositorySmokeTest` con `-Ddb.test=true`. |
 | Smoke test de vistas FXML | ✅ | `FxmlSmokeTest` con `-Djavafx.test=true`. |
+| Suite completa | ✅ | 35 pruebas: 33 unitarias + 1 integración BD + 1 smoke FXML. |
 | Código comentado | ✅ | Javadoc en clases y métodos relevantes. |
 | Nombres significativos | ✅ | Paquetes, clases, métodos y variables en español/inglés consistente. |
 
@@ -88,7 +92,8 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Repositorio Git | ✅ | Historial con commits descriptivos y rama de funcionalidad fusionada. |
+| Repositorio Git | ✅ | Historial con commits descriptivos y dos ramas de funcionalidad fusionadas con `--no-ff`. |
+| Repositorio público | ✅ | <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>. |
 | ZIP con historial `.git` | ✅ | Archivo `GymFlow-EFT-DSY1102.zip` generado al finalizar. |
 | README | ✅ | `README.md` con instalación, configuración y ejecución. |
 | Guía de defensa | ✅ | `docs/GUIA-DEFENSA.md`, `docs/PREGUNTAS-DEFENSA.md` y `docs/CHEATSHEET-DEFENSA.md`. |
@@ -119,4 +124,5 @@ mvnw.cmd javafx:run
 6. Registrar un pago y verlo reflejado en la tabla y en reportes.
 7. Abrir reportes y cambiar los días de vencimiento.
 8. Exportar un reporte a CSV y abrir el archivo en Excel.
-9. Mostrar en el código: `Persona`/`Membresia`, un DAO con `PreparedStatement`, `GimnasioRepository` y `module-info.java`.
+9. Mostrar en el código: `Persona`/`Membresia`, un DAO con `PreparedStatement`, `GimnasioRepository`, `RepositoryFactory` y `module-info.java`.
+10. Explicar cómo los DAOs en memoria prueban el repositorio sin base de datos y cómo la factory permite cambiar la persistencia.
