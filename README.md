@@ -137,7 +137,7 @@ mvnw.cmd "-Djavafx.test=true" test      # carga todos los FXML y controladores
 
 En PowerShell los parámetros `-D` deben ir entre comillas para que no se interpreten como propiedades del shell.
 
-La suite completa suma **35 pruebas**: 33 unitarias (incluye 3 del repositorio con DAOs en memoria, sin base de datos) y 2 de integración opcionales.
+La suite completa suma **37 pruebas**: 35 unitarias (incluye 3 del repositorio con DAOs en memoria, sin base de datos) y 2 de integración opcionales.
 
 ---
 
@@ -225,7 +225,7 @@ Los RUT de prueba son válidos y pueden utilizarse para demostrar las validacion
 
 ## 11. Flujo de trabajo Git
 
-- `main`: rama estable con la entrega final (tag `v1.0.0`).
+- `main`: rama estable con la entrega final (tags `v1.0.0` y `v1.1.0`).
 - `feature/exportar-reportes`: rama de la exportación CSV, integrada con `merge --no-ff`.
 - `feature/inyeccion-dao`: rama de la inyección de DAOs, factory y pruebas en memoria, integrada con `merge --no-ff`.
 - Repositorio público: <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>.

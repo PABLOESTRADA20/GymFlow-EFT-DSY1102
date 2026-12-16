@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -59,5 +60,19 @@ class ValidadorTest {
         assertEquals("+56 9 1234 5678", Validador.validarTelefono("+56 9 1234 5678"));
         assertThrows(ValidacionException.class, () -> Validador.validarEmail("correo-invalido"));
         assertThrows(ValidacionException.class, () -> Validador.validarTelefono("abc"));
+    }
+
+    @Test
+    void validarRangoAceptaValoresDentroDelRango() throws ValidacionException {
+        assertDoesNotThrow(() -> Validador.validarRango(30, 14, 120, "edad"));
+        assertDoesNotThrow(() -> Validador.validarRango(29990.0, 1000, 100_000_000, "precio"));
+    }
+
+    @Test
+    void validarRangoRechazaValoresFueraDelRango() {
+        assertThrows(ValidacionException.class,
+                () -> Validador.validarRango(13, 14, 120, "edad"));
+        assertThrows(ValidacionException.class,
+                () -> Validador.validarRango(500.0, 1000, 100_000_000, "precio"));
     }
 }

@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 
 import java.time.LocalDate;
+import java.time.Period;
 
 /**
  * Controlador del formulario para crear y editar socios.
@@ -123,6 +124,10 @@ public class SocioFormController {
             String email = Validador.validarEmail(txtEmail.getText());
             String telefono = Validador.validarTelefono(txtTelefono.getText());
             Validador.validarFechaNacimiento(dpFechaNacimiento.getValue());
+            if (dpFechaNacimiento.getValue() != null) {
+                int edad = Period.between(dpFechaNacimiento.getValue(), LocalDate.now()).getYears();
+                Validador.validarRango(edad, 14, 120, "edad del socio");
+            }
 
             Membresia membresia = cmbMembresia.getValue();
             if (membresia == null) {

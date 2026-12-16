@@ -2,6 +2,7 @@ package cl.duoc.gimnasio.util;
 
 import cl.duoc.gimnasio.exception.ValidacionException;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.regex.Pattern;
 
@@ -162,5 +163,33 @@ public final class Validador {
             throw new ValidacionException(
                     "El campo " + campo + " no puede superar los " + maximo + " caracteres.");
         }
+    }
+
+    /**
+     * Valida un entero dentro de un rango inclusivo.
+     * Sobrecarga usada para la edad del socio.
+     */
+    public static void validarRango(int valor, int minimo, int maximo, String campo)
+            throws ValidacionException {
+        if (valor < minimo || valor > maximo) {
+            throw new ValidacionException(
+                    "El campo " + campo + " debe estar entre " + minimo + " y " + maximo + ".");
+        }
+    }
+
+    /**
+     * Valida un decimal dentro de un rango inclusivo.
+     * Sobrecarga usada para el precio base de la membresía.
+     */
+    public static void validarRango(double valor, double minimo, double maximo, String campo)
+            throws ValidacionException {
+        if (valor < minimo || valor > maximo) {
+            throw new ValidacionException("El campo " + campo + " debe estar entre "
+                    + numero(minimo) + " y " + numero(maximo) + ".");
+        }
+    }
+
+    private static String numero(double valor) {
+        return BigDecimal.valueOf(valor).stripTrailingZeros().toPlainString();
     }
 }

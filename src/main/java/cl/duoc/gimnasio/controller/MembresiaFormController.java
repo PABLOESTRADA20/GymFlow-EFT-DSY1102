@@ -84,6 +84,7 @@ public class MembresiaFormController {
             String nombre = Validador.requerido(txtNombre.getText(), "nombre");
             Validador.validarLongitud(nombre, "nombre", 80);
             double precio = Validador.parseMonto(txtPrecio.getText(), "precio base");
+            Validador.validarRango(precio, 1_000, 100_000_000, "precio base");
             String descripcion = txtDescripcion.getText() == null ? "" : txtDescripcion.getText().trim();
             Validador.validarLongitud(descripcion, "descripción", 255);
 

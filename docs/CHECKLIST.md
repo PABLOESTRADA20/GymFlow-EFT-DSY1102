@@ -31,6 +31,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 | Clases abstractas | ✅ | `Persona`, `Membresia`. |
 | Interfaces | ✅ | `GenericDAO<T>`, `SocioDAO`, `MembresiaDAO`, `PagoDAO`, `EntrenadorDAO`, `AsistenciaDAO`, `RepositoryAware`, `Cargable`. |
 | Polimorfismo | ✅ | `Membresia.calcularPrecioFinal()`, `getDuracionDias()`, `getBeneficios()` sobrescritos; `Socio.getFechaVencimiento()`. |
+| Sobrecarga de métodos | ✅ | `Validador.validarRango(int, int, int, String)` para la edad y `validarRango(double, double, double, String)` para el precio; usados en `SocioFormController` y `MembresiaFormController`. |
 | Encapsulamiento | ✅ | Atributos privados y acceso por getters/setters. |
 | Excepciones personalizadas | ✅ | `ValidacionException`, `PersistenciaException`. |
 | Colecciones tipadas | ✅ | `List<Socio>`, `Map<Integer, List<Socio>>`, `ObservableList<Socio>`, `Optional<T>`. |
@@ -81,10 +82,10 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Pruebas unitarias | ✅ | `ValidadorTest` (20), `MembresiaTest` (4), `ReportesCsvTest` (6) y `GimnasioRepositoryInyeccionTest` (3, con DAOs en memoria). |
+| Pruebas unitarias | ✅ | `ValidadorTest` (22), `MembresiaTest` (4), `ReportesCsvTest` (6) y `GimnasioRepositoryInyeccionTest` (3, con DAOs en memoria). |
 | Prueba de integración | ✅ | `RepositorySmokeTest` con `-Ddb.test=true`. |
 | Smoke test de vistas FXML | ✅ | `FxmlSmokeTest` con `-Djavafx.test=true`. |
-| Suite completa | ✅ | 35 pruebas: 33 unitarias + 1 integración BD + 1 smoke FXML. |
+| Suite completa | ✅ | 37 pruebas: 35 unitarias + 1 integración BD + 1 smoke FXML. |
 | Código comentado | ✅ | Javadoc en clases y métodos relevantes. |
 | Nombres significativos | ✅ | Paquetes, clases, métodos y variables en español/inglés consistente. |
 
@@ -94,6 +95,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 |---|---|---|
 | Repositorio Git | ✅ | Historial con commits descriptivos y dos ramas de funcionalidad fusionadas con `--no-ff`. |
 | Repositorio público | ✅ | <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>. |
+| Tag de versión | ✅ | `v1.1.0` sobre el commit final; `v1.0.0` en la entrega anterior. |
 | ZIP con historial `.git` | ✅ | Archivo `GymFlow-EFT-DSY1102.zip` generado al finalizar. |
 | README | ✅ | `README.md` con instalación, configuración y ejecución. |
 | Guía de defensa | ✅ | `docs/GUIA-DEFENSA.md`, `docs/PREGUNTAS-DEFENSA.md` y `docs/CHEATSHEET-DEFENSA.md`. |

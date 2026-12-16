@@ -122,12 +122,13 @@ Sigue el detalle del punto 4. Mientras haces clic, narra lo que estás demostran
 
 ### 3.5 Código clave (10:30–13:30)
 
-> “Voy a mostrar cuatro puntos concretos: polimorfismo, acceso a datos, repositorio y filtro dinámico.”
+> “Voy a mostrar cinco puntos concretos: polimorfismo, sobrecarga, acceso a datos, repositorio y filtro dinámico.”
 
 1. **`Membresia` + `MembresiaAnual`** (30 s): métodos abstractos y sobrescritura.
-2. **`SocioDAOImpl`** (40 s): `PreparedStatement`, `try-with-resources`, claves generadas.
-3. **`GimnasioRepository` + `RepositoryFactory`** (40 s): interfaces DAO, inyección por constructor, composición y reportes con streams.
-4. **`SociosController`** (40 s): `ObservableList`, `FilteredList`, `SortedList`, listener y formulario modal.
+2. **`Validador.validarRango`** (30 s): dos firmas con el mismo nombre, `int` para la edad y `double` para el precio; el compilador elige.
+3. **`SocioDAOImpl`** (40 s): `PreparedStatement`, `try-with-resources`, claves generadas.
+4. **`GimnasioRepository` + `RepositoryFactory`** (40 s): interfaces DAO, inyección por constructor, composición y reportes con streams.
+5. **`SociosController`** (40 s): `ObservableList`, `FilteredList`, `SortedList`, listener y formulario modal.
 
 Cierra con:
 
@@ -135,9 +136,9 @@ Cierra con:
 
 ### 3.6 Pruebas, Git y cierre (13:30–15:00)
 
-> “El proyecto incluye **35 pruebas**: 20 de validaciones, 4 del modelo de membresías, 6 del escape de CSV, 3 del repositorio con DAOs en memoria, una de integración contra la base real y una que carga los 11 FXML con sus controladores.
+> “El proyecto incluye **37 pruebas**: 22 de validaciones, 4 del modelo de membresías, 6 del escape de CSV, 3 del repositorio con DAOs en memoria, una de integración contra la base real y una que carga los 11 FXML con sus controladores.
 >
-> El repositorio público tiene **19 commits**, dos ramas de funcionalidad (`feature/exportar-reportes` y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y el tag `v1.0.0`. El ZIP incluye la carpeta `.git`, el script SQL y la documentación, sin la carpeta `target`.
+> El repositorio público tiene **20 commits**, dos ramas de funcionalidad (`feature/exportar-reportes` y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0` y `v1.1.0`. El ZIP incluye la carpeta `.git`, el script SQL y la documentación, sin la carpeta `target`.
 >
 > Como cierre: GymFlow cumple MVC, DAO/Repository, herencia, polimorfismo, interfaces, excepciones, colecciones tipadas, CRUD, filtros dinámicos, reportes y consultas parametrizadas. Quedo atento a sus preguntas.”
 
@@ -363,6 +364,22 @@ txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro(nue
 
 **Qué decir:** “Cada tabla tiene PK. Las FK conectan socio con membresía, pagos y asistencias. Los `CHECK` limitan estados y montos. Los índices aceleran búsquedas por apellido, pagos por fecha/estado y asistencias por fecha. La duración y el vencimiento no se guardan porque se derivan del plan y de la fecha de inicio.”
 
+### 5.8 Sobrecarga de métodos
+
+**Archivos:** `util/Validador.java`; usos en `SocioFormController` y `MembresiaFormController`.
+
+```java
+public static void validarRango(int valor, int minimo, int maximo, String campo)
+        throws ValidacionException { ... }
+
+public static void validarRango(double valor, double minimo, double maximo, String campo)
+        throws ValidacionException { ... }
+```
+
+**Qué decir:** “Estos dos métodos se llaman igual, pero reciben tipos distintos. El compilador decide cuál usar: `validarRango(edad, 14, 120, ...)` usa la firma `int`; `validarRango(precio, 1000, 100000000, ...)` usa la firma `double`. Eso es sobrecarga: misma clase, mismo nombre, distinta lista de parámetros. No es sobrescritura: la sobrescritura es la de `calcularPrecioFinal()` en las subclases de `Membresia`, y se resuelve en ejecución.”
+
+**Demo:** en Socios, fecha de nacimiento de un menor de 14 años; en Membresías, precio menor a $1.000. Ambos errores salen de la misma familia de métodos.
+
 ---
 
 ## 6. Trazabilidad con la rúbrica
@@ -370,9 +387,10 @@ txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro(nue
 | Indicador | Dónde mostrarlo | Frase para decirlo |
 |---|---|---|
 | IE 1.1.1 Tipos y clases | `model/` | “Todos los atributos están tipados; no uso `Object` ni variables sueltas.” |
-| IE 1.2.1 Control de flujo | `MembresiaFactory`, `Validador`, reportes | “Uso `switch` exhaustivo, ciclos y métodos con parámetros y retorno.” |
+| IE 1.2.1 Sobrecarga de métodos | `Validador`, `SocioFormController`, `MembresiaFormController` | “Dos métodos con el mismo nombre y distinta firma: `validarRango(int...)` para la edad y `validarRango(double...)` para el precio; el compilador elige.” |
+| Control de flujo | `MembresiaFactory`, `Validador`, reportes | “Uso `switch` exhaustivo, ciclos y métodos con parámetros y retorno.” |
 | IE 1.3.1 Encapsulamiento | `Persona`, `Membresia` | “Atributos privados, constructores y getters/setters.” |
-| IE 1.5.1 Sobrescritura y excepciones | `MembresiaAnual`, `exception/` | “Sobrescribo con comportamiento distinto y uso excepciones propias.” |
+| IE 1.5.1 Polimorfismo y excepciones | `MembresiaAnual`, `exception/` | “Sobrescribo con comportamiento distinto, uso colecciones de subtipos y excepciones propias.” |
 | IE 1.6.1 Colecciones tipadas | `GimnasioRepository`, controladores | “`List`, `Map`, `Optional`, `ObservableList` con su API.” |
 | IE 2.1.1 JavaFX y módulos | `pom.xml`, `module-info.java`, `App` | “JavaFX 21, FXML y módulo con `requires`/`opens`.” |
 | IE 2.2.1 FXML y `@FXML` | `resources/fxml/` | “Cada vista tiene `fx:controller`, `fx:id` y atributos `@FXML`.” |
@@ -386,7 +404,7 @@ txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro(nue
 | IE 3.2.2 Conexión centralizada | `DatabaseConnection` | “Un solo punto de conexión y cierre de recursos.” |
 | IE 3.3.1 CRUD parametrizado | DAO | “`PreparedStatement`, mapeo de `ResultSet` y filas afectadas.” |
 | IE 3.4.1 DAO concreto / Repository | `GimnasioRepository` | “El repositorio depende de las interfaces, no de las implementaciones.” |
-| IE 3.6.1 Git | terminal | “19 commits, dos ramas fusionadas, `.gitignore`, tag y repositorio público.” |
+| IE 3.6.1 Git | terminal | “20 commits, dos ramas fusionadas, `.gitignore`, tags y repositorio público.” |
 
 ---
 
@@ -471,7 +489,7 @@ Login y roles, pool de conexiones, transacciones, `BigDecimal`, paginación, bor
 
 - [ ] La demo completa cabe en 10 minutos.
 - [ ] Sé explicar los 4 snippets sin leer.
-- [ ] Sé decir los números: 5 tablas, 11 FXML, 35 pruebas, 19 commits y 2 ramas fusionadas.
+- [ ] Sé decir los números: 5 tablas, 11 FXML, 37 pruebas, 20 commits y 2 ramas fusionadas.
 - [ ] Sé explicar 3FN sin mirar apuntes.
 - [ ] Sé diferenciar DAO, Repository y controlador.
 - [ ] Sé qué responder si la base falla.

@@ -36,7 +36,7 @@ En `Membresia.calcularPrecioFinal()`, `getDuracionDias()`, `getPrecioMensualEqui
 ### 6. ¿Sobrescritura vs sobrecarga?
 
 - **Sobrescritura (`@Override`):** misma firma en la subclase, comportamiento distinto. Ejemplo: `calcularPrecioFinal()` en `MembresiaAnual`.
-- **Sobrecarga:** mismo nombre con parámetros distintos. Ejemplo: los constructores de `Socio` (con ID y sin ID).
+- **Sobrecarga:** mismo nombre con parámetros distintos en la misma clase. Ejemplo funcional: `Validador.validarRango(int, int, int, String)` para la edad y `validarRango(double, double, double, String)` para el precio. Los constructores de `Socio` también están sobrecargados, pero el ejemplo que se ejecuta en la demo es `validarRango`.
 
 ### 7. ¿Dónde hay encapsulamiento?
 
@@ -210,7 +210,7 @@ Con `RepositorySmokeTest`, habilitado con `-Ddb.test=true`. Lista socios, membre
 
 ### 44. ¿Cuántos commits, ramas y tags tiene el repositorio?
 
-**19 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y el tag `v1.0.0`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
+**20 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0` y `v1.1.0`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
 
 ### 45. ¿Qué contiene el ZIP de entrega?
 
@@ -225,7 +225,7 @@ La carpeta `GimnasioFT` con el proyecto Maven, el script SQL, la documentación,
 - `RepositorySmokeTest`: integración con la base real (lectura y reportes).
 - `FxmlSmokeTest`: carga las 11 vistas y sus controladores.
 
-Total: 35 pruebas (33 unitarias y 2 de integración opcionales). Las dos últimas están condicionadas por propiedades para no exigir base o entorno gráfico en cualquier máquina.
+Total: 37 pruebas (35 unitarias y 2 de integración opcionales). Las dos últimas están condicionadas por propiedades para no exigir base o entorno gráfico en cualquier máquina.
 
 ### 47. ¿Por qué Maven y el wrapper? ¿Cómo se ejecuta?
 

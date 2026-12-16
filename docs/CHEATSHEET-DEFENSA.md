@@ -39,11 +39,12 @@ mvnw.cmd clean verify "-Ddb.test=true" "-Djavafx.test=true"
 7. `database/gimnasio_db.sql`
 8. `docs/MER.md`
 
-## Cinco definiciones
+## Seis definiciones
 
 - **MVC:** vista FXML → controlador → repositorio → DAO → JDBC → BD.
 - **Herencia:** `Persona` → `Socio`/`Entrenador`; `Membresia` → `Mensual`/`Anual`.
 - **Polimorfismo:** `Membresia.calcularPrecioFinal()` se resuelve en la subclase.
+- **Sobrecarga:** `Validador.validarRango` tiene una firma `int` (edad) y otra `double` (precio); el compilador elige.
 - **DAO:** contrato + implementación JDBC con `PreparedStatement` y `try-with-resources`.
 - **Repository:** fachada que recibe los DAO por constructor; la factory los compone. El controlador no escribe SQL.
 
@@ -51,8 +52,8 @@ mvnw.cmd clean verify "-Ddb.test=true" "-Djavafx.test=true"
 
 - **5** tablas: membresías, socios, entrenadores, pagos, asistencias.
 - **11** archivos FXML.
-- **35** pruebas (20 validador + 4 membresías + 6 CSV + 3 inyección + 1 BD + 1 FXML).
-- **19** commits, 2 ramas fusionadas, tag `v1.0.0`.
+- **37** pruebas (22 validador + 4 membresías + 6 CSV + 3 inyección + 1 BD + 1 FXML).
+- **20** commits, 2 ramas fusionadas, tags `v1.0.0` y `v1.1.0`.
 - **2** clases abstractas, **4** subclases, **5** DAO.
 
 ## Datos de la demo
@@ -87,4 +88,4 @@ mvnw.cmd clean verify "-Ddb.test=true" "-Djavafx.test=true"
 
 ## Cierre
 
-> “GymFlow cumple MVC, DAO/Repository, herencia, polimorfismo, interfaces, excepciones, colecciones tipadas, CRUD, filtros dinámicos, reportes y consultas parametrizadas. Incluye 35 pruebas, documentación del MER, repositorio público en GitHub y el historial Git completo. Quedo atento a sus preguntas.”
+> “GymFlow cumple MVC, DAO/Repository, herencia, polimorfismo, interfaces, excepciones, colecciones tipadas, CRUD, filtros dinámicos, reportes y consultas parametrizadas. Incluye 37 pruebas, documentación del MER, repositorio público en GitHub y el historial Git completo. Quedo atento a sus preguntas.”
