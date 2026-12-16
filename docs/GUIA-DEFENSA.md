@@ -138,7 +138,7 @@ Cierra con:
 
 > “El proyecto incluye **37 pruebas**: 22 de validaciones, 4 del modelo de membresías, 6 del escape de CSV, 3 del repositorio con DAOs en memoria, una de integración contra la base real y una que carga los 11 FXML con sus controladores.
 >
-> El repositorio público tiene **20 commits**, dos ramas de funcionalidad (`feature/exportar-reportes` y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0` y `v1.1.0`. El ZIP incluye la carpeta `.git`, el script SQL y la documentación, sin la carpeta `target`.
+> El repositorio público tiene **23 commits**, dos ramas de funcionalidad (`feature/exportar-reportes` y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0`, `v1.1.0` y `v1.1.1`. El ZIP incluye la carpeta `.git`, el script SQL y la documentación, sin la carpeta `target`.
 >
 > Como cierre: GymFlow cumple MVC, DAO/Repository, herencia, polimorfismo, interfaces, excepciones, colecciones tipadas, CRUD, filtros dinámicos, reportes y consultas parametrizadas. Quedo atento a sus preguntas.”
 
@@ -404,7 +404,7 @@ public static void validarRango(double valor, double minimo, double maximo, Stri
 | IE 3.2.2 Conexión centralizada | `DatabaseConnection` | “Un solo punto de conexión y cierre de recursos.” |
 | IE 3.3.1 CRUD parametrizado | DAO | “`PreparedStatement`, mapeo de `ResultSet` y filas afectadas.” |
 | IE 3.4.1 DAO concreto / Repository | `GimnasioRepository` | “El repositorio depende de las interfaces, no de las implementaciones.” |
-| IE 3.6.1 Git | terminal | “20 commits, dos ramas fusionadas, `.gitignore`, tags y repositorio público.” |
+| IE 3.6.1 Git | terminal | “23 commits, dos ramas fusionadas, `.gitignore`, tags y repositorio público.” |
 
 ---
 
@@ -490,7 +490,7 @@ Login y roles, pool de conexiones, transacciones, `BigDecimal`, paginación, bor
 
 - [ ] La demo completa cabe en 10 minutos.
 - [ ] Sé explicar los 4 snippets sin leer.
-- [ ] Sé decir los números: 5 tablas, 11 FXML, 37 pruebas, 20 commits y 2 ramas fusionadas.
+- [ ] Sé decir los números: 5 tablas, 11 FXML, 37 pruebas, 23 commits y 2 ramas fusionadas.
 - [ ] Sé explicar 3FN sin mirar apuntes.
 - [ ] Sé diferenciar DAO, Repository y controlador.
 - [ ] Sé qué responder si la base falla.

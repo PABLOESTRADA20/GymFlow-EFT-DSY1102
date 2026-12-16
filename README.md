@@ -226,7 +226,7 @@ Los RUT de prueba son válidos y pueden utilizarse para demostrar las validacion
 
 ## 11. Flujo de trabajo Git
 
-- `main`: rama estable con la entrega final (tags `v1.0.0` y `v1.1.0`).
+- `main`: rama estable con la entrega final (tags `v1.0.0`, `v1.1.0` y `v1.1.1`).
 - `feature/exportar-reportes`: rama de la exportación CSV, integrada con `merge --no-ff`.
 - `feature/inyeccion-dao`: rama de la inyección de DAOs, factory y pruebas en memoria, integrada con `merge --no-ff`.
 - Repositorio público: <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>.

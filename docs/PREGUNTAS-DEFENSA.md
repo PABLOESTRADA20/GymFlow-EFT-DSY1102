@@ -210,7 +210,7 @@ Con `RepositorySmokeTest`, habilitado con `-Ddb.test=true`. Lista socios, membre
 
 ### 44. ¿Cuántos commits, ramas y tags tiene el repositorio?
 
-**20 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0` y `v1.1.0`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
+**23 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0`, `v1.1.0` y `v1.1.1`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
 
 ### 45. ¿Qué contiene el ZIP de entrega?
 

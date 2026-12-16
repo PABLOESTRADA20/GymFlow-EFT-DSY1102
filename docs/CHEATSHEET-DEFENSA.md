@@ -53,7 +53,7 @@ mvnw.cmd clean verify "-Ddb.test=true" "-Djavafx.test=true"
 - **5** tablas: membresías, socios, entrenadores, pagos, asistencias.
 - **11** archivos FXML.
 - **37** pruebas (22 validador + 4 membresías + 6 CSV + 3 inyección + 1 BD + 1 FXML).
-- **20** commits, 2 ramas fusionadas, tags `v1.0.0` y `v1.1.0`.
+- **23** commits, 2 ramas fusionadas, tags `v1.0.0`, `v1.1.0` y `v1.1.1`.
 - **2** clases abstractas, **4** subclases, **5** DAO.
 
 ## Datos de la demo
