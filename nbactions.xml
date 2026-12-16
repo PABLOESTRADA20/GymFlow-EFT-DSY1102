@@ -3,8 +3,13 @@
     <action>
         <actionName>run</actionName>
         <goals>
-            <goal>compile</goal>
-            <goal>exec:java</goal>
+            <goal>process-classes</goal>
+            <goal>exec:exec</goal>
         </goals>
+        <properties>
+            <exec.executable>java</exec.executable>
+            <exec.classpathScope>runtime</exec.classpathScope>
+            <exec.args>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -classpath %classpath cl.gymflow.gimnasio.App</exec.args>
+        </properties>
     </action>
 </actions>

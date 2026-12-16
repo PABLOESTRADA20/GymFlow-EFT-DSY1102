@@ -536,7 +536,7 @@ Login y roles, pool de conexiones, transacciones, `BigDecimal`, paginación en S
 | Aparece “No se pudo conectar a MySQL” | Driver/base/datos incorrectos | Leer el detalle en pantalla; revisar `db.properties` y la importación del SQL |
 | Acentos raros en Windows | Codificación de consola | Ejecutar `java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar ...` o `chcp 65001` |
 | Maven no descarga dependencias | Sin internet | Usar `.\mvnw.cmd -o` si ya están en caché, o el Maven de NetBeans |
-| NetBeans ejecuta otra acción | Acción Run sin configurar | Verificar `nbactions.xml` o `Project Properties > Actions > Run project` = `compile` + `exec:java` |
+| NetBeans ejecuta otra acción | Acción Run sin configurar | Verificar `nbactions.xml` (debe ejecutar `process-classes` + `exec:exec` con `exec.executable=java`, `exec.classpathScope=runtime` y la clase `cl.gymflow.gimnasio.App`) o configurar `Project Properties > Actions > Run project` con esos mismos valores |
 | Se corrompieron los datos | Ediciones de ensayo | Reimportar el SQL (borra y recrea la base) |
 | No alcanza el tiempo | Demo muy larga | Aplicar la versión de 8 minutos del punto 4.8 |
 

@@ -100,8 +100,8 @@ La clase `DatabaseConnection` lee este archivo, carga el driver MySQL y centrali
 1. `File > Open Project...` y selecciona la carpeta `GimnasioFT`.
 2. NetBeans detecta el `pom.xml` como proyecto Maven.
 3. Verifica que el JDK del proyecto sea **21**.
-4. Ejecuta con **Run Project (F6)**. El archivo `nbactions.xml` incluido configura esa acción para ejecutar `compile` y `exec:java` (clase principal `cl.gymflow.gimnasio.App`).
-5. La aplicación se abre en la pestaña de salida de NetBeans; escribe las opciones del menú en la consola de entrada.
+4. Ejecuta con **Run Project (F6)**. El archivo `nbactions.xml` incluido configura esa acción para ejecutar `process-classes` y `exec:exec` con una JVM hija (`java ... cl.gymflow.gimnasio.App`) en UTF-8.
+5. La aplicación se muestra en la pestaña **Output** de NetBeans. Haz clic en esa pestaña, escribe el número de la opción y presiona Enter (por ejemplo `0` para salir).
 
 ### 5.2 Desde consola (Maven Wrapper)
 
@@ -215,7 +215,7 @@ GimnasioFT/
 │   ├── dao/memoria/                 DAOs en memoria para pruebas sin BD
 │   ├── repository/                  Pruebas de inyección y reglas de negocio
 │   └── util/                        Pruebas de validaciones y CSV
-├── nbactions.xml                    Acción Run de NetBeans (compile + exec:java)
+├── nbactions.xml                    Acción Run de NetBeans (process-classes + exec:exec)
 ├── pom.xml
 └── README.md
 ```
