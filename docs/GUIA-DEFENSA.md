@@ -455,6 +455,7 @@ Login y roles, pool de conexiones, transacciones, `BigDecimal`, paginación, bor
 | La app no abre | Falta JavaFX o JDK incorrecto | Usar `mvnw.cmd javafx:run` con JDK 21; no `java -jar` |
 | Maven no descarga dependencias | Sin internet | Usar `mvnw.cmd -o` si ya están en caché, o el Maven de NetBeans |
 | El proyecto no compila en el PC de la defensa | JDK distinto | Configurar JDK 21 en NetBeans o `JAVA_HOME` |
+| NetBeans ejecuta `exec:exec` y la app no abre | Acción Run sin configurar | Verificar `nbactions.xml` o `Project Properties > Actions > Run project` = `javafx:run` |
 | La demo se ve cortada | Resolución baja | Usar 1280×800 o reducir la escala de Windows |
 | Se corrompieron los datos | Ediciones de ensayo | Reimportar el SQL (borra y recrea la base) |
 | No alcanza el tiempo | Demo muy larga | Aplicar la versión de 8 minutos del punto 4.7 |

@@ -6,7 +6,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Proyecto compila y ejecuta | ✅ | `mvnw.cmd clean javafx:run`; pruebas unitarias y smoke test FXML exitosos. |
+| Proyecto compila y ejecuta | ✅ | `mvnw.cmd clean javafx:run`; Run Project (F6) en NetBeans usa `javafx:run` gracias a `nbactions.xml`; pruebas unitarias y smoke test FXML exitosos. |
 | Conexión a base de datos | ✅ | `DatabaseConnection`, `db.properties`, `database/gimnasio_db.sql`. |
 | Caso de negocio coherente | ✅ | Gestión de gimnasio: socios, membresías, pagos, entrenadores, asistencias y reportes. |
 | Interfaz en JavaFX + FXML | ✅ | 11 archivos FXML en `src/main/resources/fxml/`. |
