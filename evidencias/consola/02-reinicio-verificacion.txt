@@ -1,0 +1,68 @@
+
+============================================================
+  GYMFLOW - GESTIÓN DE GIMNASIO (MySQL)
+============================================================
+Resumen: 11 socios (8 activos) | 16 pagos | 13 asistencias | Ingresos del mes: $204.930
+
+------------------------------------------------------------
+ MENÚ PRINCIPAL
+------------------------------------------------------------
+ 1. Socios
+ 2. Membresías
+ 3. Pagos
+ 4. Asistencias
+ 5. Entrenadores
+ 6. Reportes
+ 0. Salir
+Opción: 
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: Ver ficha de socio - RUT del socio (ej. 12345678-5): Socio #13: Demo Persistencia (20.000.000-5)
+  Estado: Activo | Membresía: Plan Full (Mensual) | Precio final: $34.990
+  Inicio: 16-12-2026 | Vencimiento: 15-01-2027 (En 30 días)
+  Nacimiento: 15-05-1995 | Email: demo@example.cl | Teléfono: +56 9 1234 5678
+
+Pagos registrados: 1
+---- ------------ ------------------- -------------- --------- ---------- --------
+ID Fecha      Socio             RUT          Monto   Método   Estado
+---- ------------ ------------------- -------------- --------- ---------- --------
+18 16-12-2026 Demo Persistencia 20.000.000-5 $34.990 Efectivo Pagado
+---- ------------ ------------------- -------------- --------- ---------- --------
+Asistencias registradas: 1
+---- ------------------- -------------- ------------ --------------
+ID Socio             RUT          Fecha      Hora entrada
+---- ------------------- -------------- ------------ --------------
+15 Demo Persistencia 20.000.000-5 16-12-2026 15:39
+---- ------------------- -------------- ------------ --------------
+
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: Volviendo al menú principal...
+
+------------------------------------------------------------
+ MENÚ PRINCIPAL
+------------------------------------------------------------
+ 1. Socios
+ 2. Membresías
+ 3. Pagos
+ 4. Asistencias
+ 5. Entrenadores
+ 6. Reportes
+ 0. Salir
+Opción: Hasta pronto.

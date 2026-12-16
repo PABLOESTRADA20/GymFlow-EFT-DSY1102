@@ -1,0 +1,52 @@
+
+============================================================
+  GYMFLOW - GESTIÓN DE GIMNASIO (MySQL)
+============================================================
+Resumen: 11 socios (8 activos) | 16 pagos | 13 asistencias | Ingresos del mes: $204.930
+
+------------------------------------------------------------
+ MENÚ PRINCIPAL
+------------------------------------------------------------
+ 1. Socios
+ 2. Membresías
+ 3. Pagos
+ 4. Asistencias
+ 5. Entrenadores
+ 6. Reportes
+ 0. Salir
+Opción: 
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: Eliminar socio - RUT del socio (ej. 12345678-5): ¿Eliminar a Demo Persistencia y también sus pagos y asistencias? (s/n): Socio #13 eliminado de MySQL.
+
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: Volviendo al menú principal...
+
+------------------------------------------------------------
+ MENÚ PRINCIPAL
+------------------------------------------------------------
+ 1. Socios
+ 2. Membresías
+ 3. Pagos
+ 4. Asistencias
+ 5. Entrenadores
+ 6. Reportes
+ 0. Salir
+Opción: Hasta pronto.

@@ -23,3 +23,6 @@ replay_pid*
 *.db
 *.mv.db
 *.trace.db
+
+# Reportes CSV generados por la aplicación
+reportes/

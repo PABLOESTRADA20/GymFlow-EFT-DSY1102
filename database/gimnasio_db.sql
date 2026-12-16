@@ -1,6 +1,6 @@
 -- =============================================================
 -- GymFlow - Base de datos del gimnasio
--- Motor: MariaDB / MySQL (XAMPP)
+-- Motor: MySQL (XAMPP) - compatible con MySQL 8 y superiores
 -- Importar desde phpMyAdmin o con: SOURCE ruta/gimnasio_db.sql
 -- =============================================================
 

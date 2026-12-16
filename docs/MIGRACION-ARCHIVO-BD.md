@@ -4,7 +4,7 @@
 
 La pauta EFT (IE 3.4) pide comparar la persistencia en archivos con la base de datos relacional y explicar cómo se migra de una a otra. Este documento describe ese paso para GymFlow: qué problemas resuelve la base de datos, cómo se mapean los datos y qué cambiaría en el código.
 
-> **Alcance honesto:** GymFlow fue diseñado directamente sobre MariaDB/MySQL; no existe una versión anterior basada en archivos en el historial Git. Lo que sigue es el análisis técnico y el plan de migración, no la afirmación de una migración ya ejecutada. La sustituibilidad se demuestra con los DAO en memoria de las pruebas.
+> **Alcance honesto:** GymFlow fue diseñado directamente sobre MySQL (XAMPP); no existe una versión anterior basada en archivos en el historial Git. Lo que sigue es el análisis técnico y el plan de migración, no la afirmación de una migración ya ejecutada. La sustituibilidad se demuestra con los DAO en memoria de las pruebas.
 
 ## 2. Punto de partida: prototipo en archivos
 
@@ -67,8 +67,8 @@ Las claves primarias son `AUTO_INCREMENT`; los RUT son `UNIQUE`; los enums se va
 3. **Limpiar y normalizar.** Validar RUT con módulo 11, correos y fechas ISO; eliminar espacios y detectar duplicados.
 4. **Cargar en orden.** Primero `membresias`, luego `socios` y `entrenadores`, finalmente `pagos` y `asistencias` para respetar las claves foráneas.
 5. **Validar.** Comparar cantidad de filas y sumas de dinero contra los archivos originales; revisar que no queden FK huérfanas.
-6. **Cambiar la composición.** Sustituir los DAO de archivo por los JDBC en `RepositoryFactory`. Los controladores y las reglas de negocio no cambian porque dependen de las interfaces.
-7. **Probar y aceptar.** Ejecutar pruebas unitarias, la suite con DAOs en memoria, la integración con `-Ddb.test=true` y el smoke test FXML. Mantener los CSV como respaldo hasta la aceptación.
+6. **Cambiar la composición.** Sustituir los DAO de archivo por los JDBC en `RepositoryFactory`. La capa de consola y las reglas de negocio no cambian porque dependen de las interfaces.
+7. **Probar y aceptar.** Ejecutar pruebas unitarias, la suite con DAOs en memoria, la integración con `-Ddb.test=true` y la app de consola contra la base real. Mantener los CSV como respaldo hasta la aceptación.
 
 ## 7. Consultas de validación
 
@@ -109,4 +109,4 @@ WHERE p.id_pago IS NULL;
 
 ## 10. Conclusión
 
-La base de datos relacional aporta integridad, consultas eficientes, transacciones y respaldo centralizado. El costo es mayor configuración inicial (driver, credenciales, esquema), pero el diseño DAO/Repository hace que el cambio de persistencia sea una decisión de composición, no una reescritura de los controladores ni de las reglas de negocio.
+La base de datos relacional aporta integridad, consultas eficientes, transacciones y respaldo centralizado. El costo es mayor configuración inicial (driver, credenciales, esquema), pero el diseño DAO/Repository hace que el cambio de persistencia sea una decisión de composición, no una reescritura de la capa de consola ni de las reglas de negocio.

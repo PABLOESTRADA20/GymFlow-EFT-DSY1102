@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.regex.Pattern;
 
 /**
- * Validaciones de datos de entrada reutilizables por los controladores.
+ * Validaciones de datos de entrada reutilizables por la capa de consola.
  */
 public final class Validador {
 

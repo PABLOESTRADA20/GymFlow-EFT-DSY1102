@@ -24,7 +24,7 @@ public final class RepositoryFactory {
     }
 
     /**
-     * Crea un repositorio con las implementaciones JDBC respaldadas por MariaDB/MySQL.
+     * Crea un repositorio con las implementaciones JDBC respaldadas por MySQL.
      */
     public static GimnasioRepository crear() {
         SocioDAO socioDAO = new SocioDAOImpl();
