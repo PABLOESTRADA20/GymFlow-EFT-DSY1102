@@ -2,25 +2,27 @@
 
 Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregada.
 
+> **Nota de alcance (v2.0.0):** a solicitud del equipo, la interfaz JavaFX/FXML/MVC, el CSS y el driver MariaDB fueron reemplazados por una **aplicación de consola** con **MySQL Connector/J**. Los requisitos de la pauta asociados a interfaz gráfica JavaFX/FXML/MVC **no se cumplen en esta versión**; se documentan como reemplazados para ser transparentes.
+
 ## 1. Requisitos generales
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Proyecto compila y ejecuta | ✅ | `mvnw.cmd clean javafx:run`; Run Project (F6) en NetBeans usa `javafx:run` gracias a `nbactions.xml`; pruebas unitarias y smoke test FXML exitosos. |
+| Proyecto compila y ejecuta | ✅ | `mvnw.cmd clean compile exec:java`; Run Project (F6) en NetBeans ejecuta `compile` + `exec:java` gracias a `nbactions.xml`; también `java -jar target/gimnasio-ft-2.0.0.jar`. |
 | Conexión a base de datos | ✅ | `DatabaseConnection`, `db.properties`, `database/gimnasio_db.sql`. |
 | Caso de negocio coherente | ✅ | Gestión de gimnasio: socios, membresías, pagos, entrenadores, asistencias y reportes. |
-| Interfaz en JavaFX + FXML | ✅ | 11 archivos FXML en `src/main/resources/fxml/`. |
-| Idioma de la interfaz | ✅ | Todos los textos visibles en español. |
+| Interfaz en JavaFX + FXML | ⚠️ Reemplazado | Se eliminaron JavaFX, FXML, CSS y controladores; la interfaz es de consola (`consola/ConsolaGymFlow.java`). |
+| Idioma de la interfaz | ✅ | Todos los textos visibles de la consola en español. |
 
-## 2. Arquitectura MVC
+## 2. Arquitectura
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Separación Modelo / Vista / Controlador | ✅ | Paquetes `model`, `resources/fxml`, `controller`. |
-| Controladores asociados a FXML | ✅ | `fx:controller` en cada vista y `@FXML` en atributos y métodos. |
-| Navegación entre vistas | ✅ | `MainController.cargarVista()` y `FXMLLoader` para vistas secundarias. |
-| Transferencia de datos a vistas secundarias | ✅ | `SocioFormController.setSocio()`, `MembresiaFormController.setMembresia()`, `PagoFormController.setPago()`, `EntrenadorFormController.setEntrenador()`. |
-| Validación en formularios | ✅ | `Validador` + `ValidacionException`, mensajes en `lblError`. |
+| Separación de capas | ✅ | `consola` (presentación) → `repository` (fachada de negocio) → `dao` (contratos) → `dao/impl` (JDBC) → MySQL. |
+| Arquitectura MVC | ⚠️ Reemplazado | No hay controladores MVC ni vistas FXML; la interacción está en `ConsolaGymFlow` y `LectorConsola`. |
+| Navegación entre menús | ✅ | `ConsolaGymFlow` implementa menú principal y submenús de socios, membresías, pagos, asistencias, entrenadores y reportes. |
+| Transferencia de datos entre capas | ✅ | La consola construye entidades del modelo y las envía al repositorio; recibe entidades/DTO y las muestra en tablas de texto. |
+| Validación de entrada | ✅ | `Validador` + `ValidacionException`; `LectorConsola` reintenta la lectura ante errores. |
 
 ## 3. Programación orientada a objetos
 
@@ -29,13 +31,13 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 | Clases y objetos | ✅ | `Socio`, `Entrenador`, `MembresiaMensual`, `MembresiaAnual`, `Pago`, `Asistencia`, DTOs. |
 | Herencia | ✅ | `Persona` → `Socio` / `Entrenador`; `Membresia` → `MembresiaMensual` / `MembresiaAnual`. |
 | Clases abstractas | ✅ | `Persona`, `Membresia`. |
-| Interfaces | ✅ | `GenericDAO<T>`, `SocioDAO`, `MembresiaDAO`, `PagoDAO`, `EntrenadorDAO`, `AsistenciaDAO`, `RepositoryAware`, `Cargable`. |
-| Polimorfismo | ✅ | `Membresia.calcularPrecioFinal()`, `getDuracionDias()`, `getBeneficios()` sobrescritos; `Socio.getFechaVencimiento()`. |
-| Sobrecarga de métodos | ✅ | `Validador.validarRango(int, int, int, String)` para la edad y `validarRango(double, double, double, String)` para el precio; usados en `SocioFormController` y `MembresiaFormController`. |
+| Interfaces | ✅ | `GenericDAO<T>`, `SocioDAO`, `MembresiaDAO`, `PagoDAO`, `EntrenadorDAO`, `AsistenciaDAO`. |
+| Polimorfismo | ✅ | `Membresia.calcularPrecioFinal()`, `getDuracionDias()`, `getBeneficios()`, `getPrecioMensualEquivalente()` sobrescritos; `Persona.getRol()`. |
+| Sobrecarga de métodos | ✅ | `Validador.validarRango(int, int, int, String)` para la edad y `validarRango(double, double, double, String)` para el precio; usados en `ConsolaGymFlow`. |
 | Encapsulamiento | ✅ | Atributos privados y acceso por getters/setters. |
 | Excepciones personalizadas | ✅ | `ValidacionException`, `PersistenciaException`. |
-| Colecciones tipadas | ✅ | `List<Socio>`, `Map<Integer, List<Socio>>`, `ObservableList<Socio>`, `Optional<T>`. |
-| Streams / lambdas | ✅ | `GimnasioRepository` (agrupación con `Collectors.groupingBy`, filtros, ordenamientos). |
+| Colecciones tipadas | ✅ | `List<Socio>`, `Map<Integer, List<Socio>>`, `Map<YearMonth, List<Pago>>`, `List<List<String>>`, `Optional<T>`. |
+| Streams / lambdas | ✅ | `GimnasioRepository` (agrupación con `Collectors.groupingBy`, filtros, ordenamientos) y filtros de la consola. |
 
 ## 4. Base de datos
 
@@ -54,38 +56,42 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Conexión centralizada | ✅ | `DatabaseConnection` + `db.properties`. |
+| Conexión centralizada | ✅ | `DatabaseConnection` + `db.properties`; `App` verifica la conexión al iniciar. |
+| Driver MySQL | ✅ | `com.mysql:mysql-connector-j:8.4.0`, driver `com.mysql.cj.jdbc.Driver`, URL `jdbc:mysql://localhost:3306/gimnasio_db`. |
 | Uso de `PreparedStatement` | ✅ | Todos los DAO (`SocioDAOImpl`, `MembresiaDAOImpl`, `PagoDAOImpl`, `EntrenadorDAOImpl`, `AsistenciaDAOImpl`). |
 | Consultas parametrizadas | ✅ | `?` en `SELECT`, `INSERT`, `UPDATE`, `DELETE`. |
 | `try-with-resources` | ✅ | Conexiones, sentencias y `ResultSet` en todos los DAO. |
 | Patrón DAO | ✅ | Interfaces + implementaciones JDBC. |
-| Patrón Repository | ✅ | `GimnasioRepository` encapsula los DAO; los controladores solo usan el repositorio. |
+| Patrón Repository | ✅ | `GimnasioRepository` encapsula los DAO; la consola solo usa el repositorio. |
 | Inyección de dependencias | ✅ | `GimnasioRepository` recibe las interfaces DAO; `RepositoryFactory` es el único punto que instancia las implementaciones JDBC. |
 | Segunda implementación DAO | ✅ | `src/test/java/cl/gymflow/gimnasio/dao/memoria/` implementa los cinco DAO sin base de datos. |
-| CRUD completo | ✅ | Socios, membresías, pagos y entrenadores; asistencias con listado/registro y DAO completo. |
+| CRUD completo | ✅ | Socios, membresías, pagos y entrenadores; asistencias con listado, registro y DAO completo. |
+| Persistencia real verificada | ✅ | `PersistenciaDatosIntegracionTest` y `evidencias/consola/`: socio, pago y asistencia siguen en MySQL tras recargar con un repositorio/proceso nuevo. |
 
-## 6. Interfaz y funcionalidades
+## 6. Interfaz de consola y funcionalidades
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| `ObservableList` | ✅ | `SociosController`, `MembresiasController`, `PagosController`, `EntrenadoresController`. |
-| Filtro dinámico | ✅ | `FilteredList` + listener de `TextField` en las cuatro vistas de listado. |
-| Tablas con columnas | ✅ | `TableView` + `TableColumn` en todas las vistas de datos. |
-| Formularios secundarios | ✅ | `socio-form.fxml`, `membresia-form.fxml`, `pago-form.fxml`, `entrenador-form.fxml`. |
+| Menús y navegación | ✅ | Menú principal y seis submenús con opción `0` para volver/salir. |
+| Tablas formateadas en consola | ✅ | `ConsolaGymFlow.imprimirTabla()` con anchos calculados según el contenido. |
+| Filtro de pagos | ✅ | Opción “Filtrar pagos” en `menuPagos()` sobre socio, RUT, método y estado. |
+| Ficha del socio | ✅ | Opción “Ver ficha del socio”: datos, pagos y asistencias del socio. |
+| Registro de pago/asistencia desde socios | ✅ | Opciones 7 y 8 del menú de socios; también en los menús de asistencias y pagos. |
 | Validación de RUT | ✅ | `Validador.validarRut()` con módulo 11. |
-| Validación de email/teléfono/fechas/montos | ✅ | `Validador`. |
-| Mensajes de confirmación y error | ✅ | `Alertas` (`info`, `advertencia`, `error`, `confirmar`). |
-| Reportes | ✅ | `ReportesController` + métodos de agregación del repositorio. |
-| Dashboard | ✅ | `DashboardController` con tarjetas y tablas de resumen. |
+| Validación de email/teléfono/fechas/montos | ✅ | `Validador` y `FechaUtil.parseFecha` (acepta `dd-MM-yyyy`, `dd/MM/yyyy`, `yyyy-MM-dd`). |
+| Mensajes de confirmación y error | ✅ | `LectorConsola.confirmar()`, mensajes `[Validación]` y `[Base de datos]`. |
+| Reportes | ✅ | `GimnasioRepository` + `ConsolaGymFlow.menuReportes()`: membresía, ingresos por mes, vencimientos y asistencias. |
+| Exportación CSV | ✅ | `CsvUtil.escribir()` con `;`, escape de comillas/separadores/saltos de línea y BOM UTF-8. |
+| Resumen inicial | ✅ | `ConsolaGymFlow.mostrarResumen()`: socios, activos, pagos, asistencias e ingresos del mes. |
 
 ## 7. Pruebas y calidad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Pruebas unitarias | ✅ | `ValidadorTest` (22), `MembresiaTest` (4), `ReportesCsvTest` (6) y `GimnasioRepositoryInyeccionTest` (3, con DAOs en memoria). |
-| Prueba de integración | ✅ | `RepositorySmokeTest` con `-Ddb.test=true`. |
-| Smoke test de vistas FXML | ✅ | `FxmlSmokeTest` con `-Djavafx.test=true`. |
-| Suite completa | ✅ | 37 pruebas: 35 unitarias + 1 integración BD + 1 smoke FXML. |
+| Pruebas unitarias | ✅ | `ValidadorTest` (22), `MembresiaTest` (4), `CsvUtilTest` (7) y `GimnasioRepositoryInyeccionTest` (3, con DAOs en memoria). Total 36. |
+| Prueba de integración (lectura) | ✅ | `RepositorySmokeTest` con `-Ddb.test=true`. |
+| Prueba de integración (persistencia) | ✅ | `PersistenciaDatosIntegracionTest` con `-Ddb.test=true`: inserta socio, pago y asistencia, recarga desde un repositorio nuevo y limpia al finalizar. |
+| Suite completa | ✅ | 38 pruebas: 36 unitarias + 2 de integración opcionales. |
 | Código comentado | ✅ | Javadoc en clases y métodos relevantes. |
 | Nombres significativos | ✅ | Paquetes, clases, métodos y variables en español/inglés consistente. |
 
@@ -93,38 +99,40 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Repositorio Git | ✅ | Historial con commits descriptivos y dos ramas de funcionalidad fusionadas con `--no-ff`. |
+| Repositorio Git | ✅ | Historial con commits descriptivos y tres ramas de funcionalidad fusionadas con `--no-ff`. |
 | Repositorio público | ✅ | <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>. |
-| Tag de versión | ✅ | `v1.2.0` sobre el commit final; `v1.1.1`, `v1.1.0` y `v1.0.0` en entregas anteriores. |
+| Tags de versión | ✅ | `v1.0.0`, `v1.1.0`, `v1.1.1`, `v1.2.0` y `v2.0.0` (consola + MySQL). |
 | ZIP con historial `.git` | ✅ | Archivo `GymFlow-EFT-DSY1102.zip` generado al finalizar. |
-| README | ✅ | `README.md` con instalación, configuración y ejecución. |
+| README | ✅ | `README.md` con instalación, configuración, ejecución y verificación de persistencia. |
 | Guía de defensa | ✅ | `docs/GUIA-DEFENSA.md`, `docs/PREGUNTAS-DEFENSA.md` y `docs/CHEATSHEET-DEFENSA.md`. |
+| Evidencias | ✅ | `evidencias/consola/` con salidas reales de alta, reinicio, consulta SQL y limpieza. |
 
 ## 9. Comandos de verificación rápida
 
-```bash
+```powershell
 # 1. Compilar y ejecutar pruebas unitarias
-mvnw.cmd clean test
+.\mvnw.cmd clean test
 
-# 2. Verificar conexión y reportes contra la BD
-mvnw.cmd "-Ddb.test=true" test
+# 2. Verificar conexión, reportes y persistencia contra MySQL
+.\mvnw.cmd "-Ddb.test=true" test
 
-# 3. Verificar carga de todos los FXML
-mvnw.cmd "-Djavafx.test=true" test
+# 3. Ejecutar la aplicación (Maven)
+.\mvnw.cmd clean compile exec:java
 
-# 4. Ejecutar la aplicación
-mvnw.cmd javafx:run
+# 4. Generar y ejecutar el JAR
+.\mvnw.cmd clean package
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar target\gimnasio-ft-2.0.0.jar
 ```
 
 ## 10. Puntos a demostrar en la defensa
 
 1. Importar `database/gimnasio_db.sql` en phpMyAdmin.
-2. Abrir la aplicación y mostrar el dashboard con datos.
-3. Crear un socio, validar un RUT incorrecto y luego corregirlo.
-4. Buscar socios con el filtro dinámico.
-5. Editar una membresía y mostrar el cálculo automático del precio.
-6. Registrar un pago y verlo reflejado en la tabla y en reportes.
-7. Abrir reportes y cambiar los días de vencimiento.
-8. Exportar un reporte a CSV y abrir el archivo en Excel.
-9. Mostrar en el código: `Persona`/`Membresia`, un DAO con `PreparedStatement`, `GimnasioRepository`, `RepositoryFactory` y `module-info.java`.
-10. Explicar cómo los DAOs en memoria prueban el repositorio sin base de datos y cómo la factory permite cambiar la persistencia.
+2. Ejecutar la aplicación y mostrar el resumen inicial calculado desde MySQL.
+3. Crear un socio, mostrar un RUT inválido y luego corregirlo.
+4. Ver la ficha del socio, registrar una asistencia y agregar un pago.
+5. Salir (`0`), volver a ejecutar la aplicación y mostrar que el socio, el pago y la asistencia siguen ahí; opcionalmente consultar las tablas en phpMyAdmin.
+6. Listar membresías y mostrar el cálculo polimórfico del precio anual; agregar una membresía de prueba y eliminarla.
+7. Listar/filtrar pagos y registrar uno nuevo.
+8. Generar los reportes y exportar uno a CSV; abrir el archivo en Excel.
+9. Mostrar en el código: `Persona`/`Membresia`, un DAO con `PreparedStatement`, `GimnasioRepository`, `RepositoryFactory` y `DatabaseConnection`.
+10. Ejecutar `mvnw.cmd "-Ddb.test=true" test` y explicar los DAOs en memoria y la prueba de persistencia real.

@@ -1,0 +1,95 @@
+
+============================================================
+  GYMFLOW - GESTIÓN DE GIMNASIO (MySQL)
+============================================================
+Resumen: 10 socios (7 activos) | 15 pagos | 12 asistencias | Ingresos del mes: $169.940
+
+------------------------------------------------------------
+ MENÚ PRINCIPAL
+------------------------------------------------------------
+ 1. Socios
+ 2. Membresías
+ 3. Pagos
+ 4. Asistencias
+ 5. Entrenadores
+ 6. Reportes
+ 0. Salir
+Opción: 
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: RUT (ej. 12345678-5): Nombres: Apellidos: Email (opcional): Teléfono (opcional): Fecha de nacimiento (dd-MM-yyyy, opcional): Membresías disponibles:
+  4) Plan Anual Premium (Anual) - $323.892
+  5) Plan Corporativo (Anual) - $431.892
+  2) Plan Estudiante (Mensual) - $19.990
+  1) Plan Full (Mensual) - $34.990
+  3) Plan Libre (Mensual) - $29.990
+ID de membresía: Fecha de inicio (dd-MM-yyyy) [16-12-2026]: Estado del socio:
+  1. Activo
+  2. Inactivo
+  3. Suspendido
+Opción [Activo]: Socio #13 registrado y guardado en MySQL.
+
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: Registrar asistencia - RUT del socio (ej. 12345678-5): Asistencia #15 registrada para Demo Persistencia el 16-12-2026 a las 15:39 y guardada en MySQL.
+
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: Agregar pago - RUT del socio (ej. 12345678-5): Monto sugerido según la membresía de Demo Persistencia: $34.990
+Monto [34990.0]: Fecha de pago (dd-MM-yyyy) [16-12-2026]: Método de pago:
+  1. Efectivo
+  2. Tarjeta
+  3. Transferencia
+Opción [Efectivo]: Estado del pago:
+  1. Pagado
+  2. Pendiente
+  3. Anulado
+Opción [Pagado]: Pago #18 registrado para Demo Persistencia por $34.990 y guardado en MySQL.
+
+--- SOCIOS ---
+1. Listar socios
+2. Buscar socio por RUT
+3. Agregar socio
+4. Editar socio
+5. Eliminar socio
+6. Ver ficha del socio (datos, pagos y asistencias)
+7. Registrar asistencia a un socio
+8. Agregar pago a un socio
+0. Volver
+Opción: Volviendo al menú principal...
+
+------------------------------------------------------------
+ MENÚ PRINCIPAL
+------------------------------------------------------------
+ 1. Socios
+ 2. Membresías
+ 3. Pagos
+ 4. Asistencias
+ 5. Entrenadores
+ 6. Reportes
+ 0. Salir
+Opción: Hasta pronto.

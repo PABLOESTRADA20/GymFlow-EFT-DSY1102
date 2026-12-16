@@ -1,6 +1,6 @@
 # Banco de preguntas para la defensa — GymFlow
 
-> 60 preguntas típicas de una defensa de DSY1102, con respuestas cortas.
+> 60 preguntas típicas de una defensa de DSY1102, con respuestas cortas para la versión **consola + MySQL**.
 > Practica en voz alta: 20 segundos por respuesta, 40 segundos si el docente pide profundizar.
 > Guía principal: [GUIA-DEFENSA.md](GUIA-DEFENSA.md).
 
@@ -10,7 +10,7 @@
 
 ### 1. ¿Qué es la POO y cómo se aplica en GymFlow?
 
-Es un paradigma que organiza el software en objetos con estado (atributos) y comportamiento (métodos). En GymFlow se aplica en el modelo del dominio (`Socio`, `Entrenador`, `Membresia`, `Pago`, `Asistencia`), en las interfaces DAO y en los controladores. Cada clase encapsula sus datos y expone solo lo necesario.
+Es un paradigma que organiza el software en objetos con estado (atributos) y comportamiento (métodos). En GymFlow se aplica en el modelo del dominio (`Socio`, `Entrenador`, `Membresia`, `Pago`, `Asistencia`), en las interfaces DAO y en la capa de consola. Cada clase encapsula sus datos y expone solo lo necesario.
 
 ### 2. ¿Dónde hay herencia?
 
@@ -27,7 +27,7 @@ Porque en el dominio no existe una “persona” genérica: solo socios y entren
 
 ### 4. ¿Diferencia entre clase abstracta e interfaz?
 
-Una clase abstracta puede tener estado, constructores y métodos con implementación; se hereda una sola vez. Una interfaz define un contrato y se puede implementar varias. En GymFlow uso abstractas para `Persona` y `Membresia` (tienen estado común) e interfaces para `GenericDAO`, `RepositoryAware` y `Cargable` (solo contrato).
+Una clase abstracta puede tener estado, constructores y métodos con implementación; se hereda una sola vez. Una interfaz define un contrato y se puede implementar varias. En GymFlow uso abstractas para `Persona` y `Membresia` (tienen estado común) e interfaces para `GenericDAO<T>` y los cinco DAO específicos (`SocioDAO`, `MembresiaDAO`, `PagoDAO`, `EntrenadorDAO`, `AsistenciaDAO`).
 
 ### 5. ¿Dónde hay polimorfismo?
 
@@ -40,7 +40,7 @@ En `Membresia.calcularPrecioFinal()`, `getDuracionDias()`, `getPrecioMensualEqui
 
 ### 7. ¿Dónde hay encapsulamiento?
 
-En todas las entidades: atributos `private`, constructores y getters/setters. Los controladores no modifican campos directamente. También hay encapsulamiento de persistencia: el controlador no conoce la `Connection` ni el SQL.
+En todas las entidades: atributos `private`, constructores y getters/setters. La consola no modifica campos directamente. También hay encapsulamiento de persistencia: la consola no conoce la `Connection` ni el SQL.
 
 ### 8. ¿Qué es composición y dónde aparece?
 
@@ -60,20 +60,20 @@ Porque son datos derivados del tipo de plan y de la fecha de inicio. Guardarlos 
 
 ### 11. ¿Para qué sirve `MembresiaFactory`?
 
-Centraliza la creación de la subclase correcta según el `tipo` que viene de la base o del formulario. El DAO y los controladores trabajan con `Membresia` sin acoplarse a `MembresiaMensual` o `MembresiaAnual`.
+Centraliza la creación de la subclase correcta según el `tipo` que viene de la base o del formulario de consola. El DAO y la consola trabajan con `Membresia` sin acoplarse a `MembresiaMensual` o `MembresiaAnual`.
 
 ### 12. ¿Qué excepciones propias tienes y por qué?
 
-- `ValidacionException extends Exception` (checked): error esperado de datos del usuario; obliga a manejarlo en el formulario.
-- `PersistenciaException extends RuntimeException` (unchecked): falla técnica de la base; se envuelve la `SQLException` y se captura en el borde (controlador) para mostrar una alerta.
+- `ValidacionException extends Exception` (checked): error esperado de datos del usuario; obliga a manejarlo en la capa de consola.
+- `PersistenciaException extends RuntimeException` (unchecked): falla técnica de la base; se envuelve la `SQLException` y se captura en el borde (`ConsolaGymFlow`) para mostrar un mensaje `[Base de datos]`.
 
 ### 13. ¿Qué colecciones tipadas usas?
 
-`List<Socio>`, `Map<Integer, List<Socio>>`, `Map<YearMonth, List<Pago>>`, `Optional<T>`, `ObservableList<Socio>`, `FilteredList<Socio>` y `SortedList<Socio>`. Todas declaran su tipo; no uso colecciones crudas.
+`List<Socio>`, `List<Pago>`, `List<Asistencia>`, `List<Membresia>`, `List<Entrenador>`, `Map<Integer, List<Socio>>`, `Map<YearMonth, List<Pago>>`, `List<List<String>>` para filas de tablas/CSV y `Optional<T>`. Todas declaran su tipo; no uso colecciones crudas.
 
 ### 14. ¿Dónde usas streams y para qué?
 
-En `GimnasioRepository`: `filter` para socios activos y por vencer, `Collectors.groupingBy` para agrupar por membresía y por mes, `mapToDouble` + `sum` para totales, `sorted` + `Comparator` para ordenar y `toList` para materializar. También en el dashboard para calcular tarjetas.
+En `GimnasioRepository`: `filter` para socios activos y por vencer, `Collectors.groupingBy` para agrupar por membresía y por mes, `mapToDouble` + `sum` para totales, `sorted` + `Comparator` para ordenar y `toList` para materializar. También en `ConsolaGymFlow` para el filtro de pagos y para transformar reportes a filas de tabla.
 
 ### 15. ¿Cómo implementaste `equals` y `hashCode`?
 
@@ -81,51 +81,47 @@ En `Persona` y `Membresia` comparo por `id` cuando la entidad ya está persistid
 
 ---
 
-## B. MVC, JavaFX y FXML
+## B. Aplicación de consola
 
-### 16. ¿Qué es MVC y cómo se refleja?
+### 16. ¿Qué arquitectura tiene GymFlow si no hay MVC?
 
-Modelo = entidades y reglas de dominio (`model`, `repository`, `dao`); Vista = FXML y CSS (`resources/fxml`, `css`); Controlador = clases que manejan eventos y actualizan la vista (`controller`). El flujo es vista → controlador → repositorio → DAO → base de datos.
+Usa una arquitectura por capas: **consola → repositorio → DAO → JDBC → MySQL**. La consola (`ConsolaGymFlow` y `LectorConsola`) es la presentación; `GimnasioRepository` concentra las operaciones de negocio; los DAO definen los contratos de persistencia y sus implementaciones JDBC contienen el SQL; `DatabaseConnection` centraliza la conexión.
 
-### 17. ¿Cómo se cargan los FXML y qué pasa si falla uno?
+### 17. ¿Por qué la aplicación es de consola y no JavaFX?
 
-Con `FXMLLoader(getClass().getResource("/fxml/..."))`. El `fx:controller` del FXML crea el controlador y `@FXML` inyecta los nodos. Si falla, se captura `IOException` y se muestra una alerta; la aplicación no se cierra.
+Porque el equipo decidió reemplazar la interfaz JavaFX/FXML/MVC y el driver MariaDB por una aplicación de consola con MySQL Connector/J. Se conservaron el modelo de dominio, la herencia, el polimorfismo, DAO/Repository, las validaciones, los reportes y la persistencia real. Es una decisión consciente: los indicadores de JavaFX/FXML/MVC no se cumplen en esta versión y lo reconozco con transparencia.
 
-### 18. ¿Cómo navega `MainController`?
+### 18. ¿Cómo se inicia la aplicación?
 
-`cargarVista()` recibe la ruta del FXML, el título y el botón activo. Carga la vista, inyecta el repositorio si el controlador implementa `RepositoryAware`, llama a `cargarDatos()` si implementa `Cargable`, reemplaza el contenido del `StackPane` y actualiza el estilo del botón.
+`App.main()` llama a `DatabaseConnection.probarConexion()` para verificar MySQL; si falla, muestra un mensaje con instrucciones y termina. Si conecta, crea el repositorio con `RepositoryFactory.crear()` y ejecuta `new ConsolaGymFlow(repository, new Scanner(System.in), System.out).iniciar()`.
 
-### 19. ¿Cómo se comunican las vistas y cómo se refresca la tabla?
+### 19. ¿Cómo se navega por la aplicación?
 
-El controlador principal obtiene el controlador del formulario con `loader.getController()`, le pasa el repositorio y la entidad (`setSocio`, `setMembresia`, `setPago`, `setEntrenador`) y registra un callback `onSaved`. Al guardar, el formulario ejecuta el callback, el controlador padre vuelve a llamar a `cargarDatos()` y la tabla se actualiza.
+`ConsolaGymFlow` tiene un ciclo `do-while` con el menú principal (`switch` sobre la opción). Las opciones 1 a 6 abren submenús de socios, membresías, pagos, asistencias, entrenadores y reportes; cada submenú tiene su propio ciclo y la opción `0` vuelve al menú principal. La opción `0` del menú principal sale del programa.
 
-### 20. ¿Cómo funciona el filtro dinámico?
+### 20. ¿Cómo se leen y validan los datos por consola?
 
-Cada vista mantiene un `ObservableList` con todos los datos y un `FilteredList` con un predicado. Un listener en `txtBuscar.textProperty()` actualiza el predicado en cada tecla; el filtro compara RUT, nombre, email, teléfono, membresía y estado, sin volver a consultar la base.
+`LectorConsola` encapsula un `Scanner` y ofrece `leerLinea`, `leerEntero`, `leerMonto`, `leerFecha` y `confirmar`. Los datos de negocio se validan con `Validador` (RUT, nombres, email, teléfono, fechas, montos) y lanzan `ValidacionException`. `ConsolaGymFlow` captura esa excepción, imprime `[Validación] mensaje` y vuelve al menú sin cerrar la aplicación. Para valores numéricos inválidos, `LectorConsola` reintenta la lectura.
 
-### 21. ¿Diferencia entre `ObservableList`, `FilteredList` y `SortedList`?
+### 21. ¿Cómo se imprimen las tablas en consola?
 
-- `ObservableList`: fuente de datos que notifica cambios a la UI.
-- `FilteredList`: vista filtrada por un predicado; no copia los datos.
-- `SortedList`: vista ordenada; se enlaza al comparador de la tabla.
+`ConsolaGymFlow.imprimirTabla()` recibe encabezados y filas; calcula el ancho máximo de cada columna, arma un separador con guiones y `println` cada fila con espacios de relleno. Si no hay registros, imprime `(sin registros)`. Así las tablas quedan alineadas sin usar librerías externas.
 
-La tabla usa la `SortedList`, que envuelve a la `FilteredList`, que envuelve a la `ObservableList`.
+### 22. ¿Cómo funciona el filtro de pagos?
 
-### 22. ¿Cómo validas los formularios y por qué el error es inline?
+En `menuPagos()`, la opción “Filtrar pagos” pide un texto, lo pasa a minúsculas y recorre `repository.listarPagos()` con un stream, comparando socio, RUT, método y estado con `contains`. El resultado se muestra con la misma tabla de pagos. No se modifica la base.
 
-Con `Validador`: RUT con módulo 11, nombres, email, teléfono, fechas y montos. Los métodos lanzan `ValidacionException`; el formulario la captura y muestra el mensaje en `lblError`, visible dentro del formulario. Es mejor que un modal porque el usuario corrige sin perder lo escrito. La base también valida con `CHECK` y `UNIQUE`.
+### 23. ¿Qué pasa si el usuario escribe una opción inválida o se termina la entrada?
 
-### 23. ¿Para qué sirve `module-info.java` y por qué los `opens`?
+`leerEntero()` repite la pregunta hasta recibir un entero. Si el número no corresponde a una opción del `switch`, se imprime “Opción no válida” y se vuelve al menú. Si la entrada estándar se cierra, `LectorConsola` lanza `FinEntrada`, que `ConsolaGymFlow.iniciar()` captura para despedirse y salir limpiamente.
 
-Declara el módulo `cl.gymflow.gimnasio`, requiere JavaFX, `java.sql`, `java.logging` y el driver de MariaDB, y exporta el paquete principal. Los `opens` permiten que JavaFX/FXML accedan por reflexión a controladores, modelo y DTO; sin ellos, la inyección de `@FXML` falla.
+### 24. ¿Cómo se exportan los reportes a CSV?
 
-### 24. ¿Cómo manejas eventos y formularios modales?
+`CsvUtil.escribir(destino, encabezados, filas)` crea las carpetas necesarias, escribe un BOM UTF-8, usa `;` como separador y entrecomilla los valores que contienen `;`, comillas o saltos de línea, duplicando las comillas internas. `menuReportes()` opción 5 permite exportar socios por membresía, ingresos por mes, socios por vencer o asistencias.
 
-En FXML con `onAction="#metodo"`; en código con listeners (`textProperty`, `valueProperty`) y `setOnMouseClicked` para doble clic. Los formularios se abren en un `Stage` nuevo con `initModality(APPLICATION_MODAL)`, `initOwner` y `showAndWait()`; se cierran con `((Stage) nodo.getScene().getWindow()).close()`.
+### 25. ¿Cómo manejas las fechas por consola?
 
-### 25. ¿Cómo aplicas CSS y los badges de estado?
-
-`styles.css` se aplica a la escena principal y a las escenas modales. Uso clases como `primary-button`, `data-table` y `badge-activo`. Los badges se crean en un `cellFactory` de la columna Estado: según el texto, agrego la clase CSS correspondiente.
+`LectorConsola.leerFecha()` delega en `FechaUtil.parseFecha()`, que intenta los formatos `dd-MM-yyyy`, `dd/MM/yyyy` y `yyyy-MM-dd`; si ninguno sirve, lanza `ValidacionException`. `ConsolaGymFlow` valida además que la fecha de inicio y la fecha de pago no sean futuras, y que la edad del socio esté entre 14 y 120 años usando `Validador.validarRango`.
 
 ---
 
@@ -133,11 +129,11 @@ En FXML con `onAction="#metodo"`; en código con listeners (`textProperty`, `val
 
 ### 26. ¿Diferencia entre DAO y Repository?
 
-El DAO sabe *cómo* persistir una entidad: SQL, `PreparedStatement`, mapeo de `ResultSet`. El Repository ofrece operaciones de negocio y agrupa varios DAO; los controladores solo conocen el Repository. En GymFlow, `SocioDAOImpl` es DAO y `GimnasioRepository` es la fachada.
+El DAO sabe *cómo* persistir una entidad: SQL, `PreparedStatement`, mapeo de `ResultSet`. El Repository ofrece operaciones de negocio y agrupa varios DAO; la consola solo conoce el Repository. En GymFlow, `SocioDAOImpl` es DAO y `GimnasioRepository` es la fachada.
 
 ### 27. ¿Por qué los DAO son interfaces?
 
-Para definir un contrato estable y desacoplar. `GimnasioRepository` depende de `SocioDAO`, no de `SocioDAOImpl`; eso permite inyectar mocks en pruebas o cambiar la implementación sin tocar el repositorio. Es el principio de inversión de dependencias.
+Para definir un contrato estable y desacoplar. `GimnasioRepository` depende de `SocioDAO`, no de `SocioDAOImpl`; eso permite inyectar implementaciones en memoria en las pruebas o cambiar la implementación sin tocar el repositorio. Es el principio de inversión de dependencias.
 
 ### 28. ¿Cómo evitas la inyección SQL?
 
@@ -153,7 +149,7 @@ Con `try-with-resources`: declaro `Connection`, `PreparedStatement` y `ResultSet
 
 ### 31. ¿Cómo obtienes el ID generado al insertar?
 
-Con `conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)`, luego `getGeneratedKeys()` y `setId(...)` en la entidad. Así el objeto queda sincronizado con la base y puede usarse de inmediato en la tabla.
+Con `conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)`, luego `getGeneratedKeys()` y `setId(...)` en la entidad. Así el objeto queda sincronizado con la base y puede usarse de inmediato en la consola y en los reportes.
 
 ### 32. ¿Cómo traduces los errores SQL?
 
@@ -186,7 +182,7 @@ No para operaciones multi-paso: cada operación DAO trabaja en autocommit. Es un
 
 ### 38. ¿Usas pool de conexiones?
 
-No. `DriverManager` abre una conexión por operación y el `try-with-resources` la cierra. Para una aplicación de escritorio con un usuario es suficiente. En un sistema con concurrencia usaría HikariCP o un pool del servidor de aplicaciones.
+No. `DriverManager` abre una conexión por operación y el `try-with-resources` la cierra. Para una aplicación de consola con un usuario es suficiente. En un sistema con concurrencia usaría HikariCP o un pool del servidor de aplicaciones.
 
 ### 39. ¿Por qué la base usa `DECIMAL` y Java usa `double`?
 
@@ -194,50 +190,55 @@ La base usa `DECIMAL(10,2)` porque es exacto para dinero. En Java usé `double` 
 
 ### 40. ¿Qué pasa si la base de datos está caída?
 
-El DAO lanza `PersistenciaException`; el controlador la captura y muestra una alerta. La aplicación no se cierra: el dashboard y las tablas quedan vacíos o con el último estado, y el usuario puede reintentar cuando el servicio vuelva.
+Al iniciar, `DatabaseConnection.probarConexion()` lanza `SQLException`, `App` la captura y muestra un mensaje claro con las verificaciones recomendadas. Si la base se cae durante la ejecución, el DAO lanza `PersistenciaException`; `ConsolaGymFlow` la captura e imprime `[Base de datos] ...` sin cerrar la aplicación, y el usuario puede volver a intentar.
 
 ### 41. ¿Dónde están las credenciales?
 
 En `src/main/resources/db.properties`: URL, usuario y contraseña. No están codificadas en el código Java. Para XAMPP uso `root` sin contraseña; en producción usaría un usuario dedicado, variables de entorno y una contraseña segura.
 
-### 42. ¿Por qué usas el conector de MariaDB y no el de MySQL?
+### 42. ¿Por qué usas MySQL Connector/J?
 
-XAMPP levanta MariaDB, y el driver `mariadb-java-client` es el recomendado para ese motor. La URL es `jdbc:mariadb://localhost:3306/gimnasio_db` y el driver `org.mariadb.jdbc.Driver`. El conector de MariaDB también puede conectarse a MySQL en la mayoría de los casos.
+Porque la aplicación se conecta a MySQL de XAMPP usando el conector oficial de MySQL. El proyecto declara `com.mysql:mysql-connector-j:8.4.0`, el driver es `com.mysql.cj.jdbc.Driver` y la URL es `jdbc:mysql://localhost:3306/gimnasio_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC`. Los parámetros evitan advertencias de SSL/zona horaria en un entorno local.
 
 ### 43. ¿Cómo pruebas la base de datos?
 
-Con `RepositorySmokeTest`, habilitado con `-Ddb.test=true`. Lista socios, membresías, pagos y asistencias, y genera los reportes contra la base real. Verifica lectura y agregaciones; no inserta ni borra datos. Las pruebas unitarias no dependen de la base; el repositorio también se prueba con DAOs en memoria.
+Con dos pruebas habilitadas por `-Ddb.test=true`:
 
-### 44. ¿Cuántos commits, ramas y tags tiene el repositorio?
+- `RepositorySmokeTest`: lista socios, membresías, pagos y asistencias, y genera reportes contra MySQL real; no modifica datos.
+- `PersistenciaDatosIntegracionTest`: inserta un socio de prueba (RUT `11111111-1`), le agrega un pago y una asistencia, crea un repositorio nuevo para simular un reinicio y verifica que los tres siguen en MySQL; al final elimina el socio y la cascada limpia pago y asistencia.
 
-**24 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0`, `v1.1.0`, `v1.1.1` y `v1.2.0`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
+Las pruebas unitarias no dependen de la base; el repositorio también se prueba con DAOs en memoria.
+
+### 44. ¿Cuántas ramas y tags tiene el repositorio?
+
+El historial tiene commits descriptivos y tres ramas de funcionalidad fusionadas con `merge --no-ff`: `feature/exportar-reportes`, `feature/inyeccion-dao` y `feature/consola-mysql`. Los tags son `v1.0.0`, `v1.1.0`, `v1.1.1`, `v1.2.0` y `v2.0.0`. El repositorio es público en GitHub.
 
 ### 45. ¿Qué contiene el ZIP de entrega?
 
-La carpeta `GimnasioFT` con el proyecto Maven, el script SQL, la documentación, el Maven Wrapper y la carpeta `.git` completa (ramas, commits y tag). No incluye `target/` ni archivos temporales. Verifiqué que el ZIP se extrae y compila desde cero.
+La carpeta `GimnasioFT` con el proyecto Maven, el script SQL, la documentación, las evidencias, el Maven Wrapper y la carpeta `.git` completa (ramas, commits y tags). No incluye `target/` ni archivos temporales.
 
 ### 46. ¿Qué pruebas tienes y qué cubren?
 
-- `ValidadorTest`: 20 casos de RUT, email, teléfono, nombres y montos.
+- `ValidadorTest`: 22 casos de RUT, email, teléfono, nombres, fechas y montos.
 - `MembresiaTest`: 4 casos de duración, precio final y equivalente mensual.
-- `ReportesCsvTest`: 6 casos de escape de campos CSV.
+- `CsvUtilTest`: 7 casos de escape y escritura de CSV.
 - `GimnasioRepositoryInyeccionTest`: 3 casos del repositorio con DAOs en memoria, sin base de datos.
-- `RepositorySmokeTest`: integración con la base real (lectura y reportes).
-- `FxmlSmokeTest`: carga las 11 vistas y sus controladores.
+- `RepositorySmokeTest`: integración con MySQL real (lectura y reportes).
+- `PersistenciaDatosIntegracionTest`: integración con MySQL real (alta de socio, pago y asistencia, recarga y limpieza).
 
-Total: 37 pruebas (35 unitarias y 2 de integración opcionales). Las dos últimas están condicionadas por propiedades para no exigir base o entorno gráfico en cualquier máquina.
+Total: **38 pruebas** (36 unitarias y 2 de integración opcionales). Las dos de integración están condicionadas por la propiedad `db.test` para no exigir MySQL en cualquier máquina.
 
 ### 47. ¿Por qué Maven y el wrapper? ¿Cómo se ejecuta?
 
-Maven gestiona dependencias (JavaFX, MariaDB, JUnit), compila y ejecuta con el plugin de JavaFX. El wrapper 3.9.9 permite compilar sin instalar Maven. Se ejecuta con `mvnw.cmd clean javafx:run`; las pruebas con `mvnw.cmd test`; la integración con `mvnw.cmd "-Ddb.test=true" test`.
+Maven gestiona dependencias (MySQL Connector/J y JUnit 5), compila con Java 21 y empaqueta el JAR con `maven-shade-plugin`. El wrapper incluido permite compilar sin instalar Maven. Se ejecuta con `mvnw.cmd clean compile exec:java` (o `java -jar target\gimnasio-ft-2.0.0.jar`); las pruebas con `mvnw.cmd test` y la integración con `mvnw.cmd "-Ddb.test=true" test`.
 
 ### 48. ¿Qué mejorarías del proyecto?
 
-Login y roles, pool de conexiones, transacciones para operaciones multi-paso, `BigDecimal` para dinero, paginación y filtros en SQL, borrado lógico, CRUD completo de asistencias en la UI, exportación a PDF y más pruebas de controladores.
+Login y roles, pool de conexiones, transacciones para operaciones multi-paso, `BigDecimal` para dinero, paginación y filtros en SQL, borrado lógico, CRUD completo de asistencias desde la consola (el DAO ya lo implementa), exportación a PDF y, si se requiriera, una interfaz gráfica.
 
 ### 49. ¿Qué fue lo más difícil?
 
-Integrar JavaFX modular con el driver de MariaDB en `module-info.java` y hacer que FXML inyectara controladores y modelo sin errores de reflexión. También la lógica de fechas y la coordinación de formularios modales con callbacks. Lo resolví leyendo los errores, aislando módulos y probando con el smoke test de FXML.
+Integrar MySQL Connector/J con la configuración externa y verificar la persistencia real: que un socio con su pago y asistencia siguiera en la base al crear un repositorio nuevo. También la lectura robusta por consola, los reintentos ante datos inválidos y el formateo de tablas. Lo resolví probando con la base real, con la prueba de integración y con las evidencias de ejecución.
 
 ### 50. ¿Por qué elegiste el caso de un gimnasio?
 
@@ -245,7 +246,7 @@ Porque tiene entidades con relaciones claras (socios, planes, pagos, asistencias
 
 ### 51. ¿Qué no alcanzaste a implementar?
 
-El CRUD completo de asistencias en la interfaz (el DAO lo tiene, pero la UI solo registra y lista), login de usuarios, transacciones multi-paso, pool de conexiones y `BigDecimal`. Son limitaciones conscientes, no fallas ocultas; las tengo identificadas y sé cómo abordarlas.
+El CRUD completo de asistencias desde la consola (el DAO lo tiene, la consola solo registra y lista), login de usuarios, transacciones multi-paso, pool de conexiones y `BigDecimal`. Además, esta versión no incluye JavaFX/FXML/MVC porque fueron reemplazados por la consola. Son limitaciones conscientes, no fallas ocultas.
 
 ### 52. ¿Usaste inteligencia artificial?
 
@@ -255,9 +256,9 @@ Responde con la verdad. La pauta prohíbe su uso y las consecuencias pueden ser 
 
 ## D. Preguntas “trampa” y de diseño
 
-### 53. ¿Quién crea el repositorio y los DAO? ¿No viola MVC?
+### 53. ¿Quién crea el repositorio y los DAO?
 
-`MainController` no conoce las implementaciones: llama a `RepositoryFactory.crear()`. La factory es el punto de composición y la única clase que hace `new SocioDAOImpl()`. El controlador depende de `GimnasioRepository`, y el repositorio depende de las interfaces DAO. En pruebas se construye con DAOs en memoria. Eso reduce el acoplamiento y mantiene el patrón Repository.
+`App` no conoce las implementaciones: llama a `RepositoryFactory.crear()`. La factory es el punto de composición y la única clase que hace `new SocioDAOImpl()`. `ConsolaGymFlow` depende de `GimnasioRepository`, y el repositorio depende de las interfaces DAO. En pruebas se construye con DAOs en memoria. Eso reduce el acoplamiento y mantiene el patrón Repository.
 
 ### 54. ¿El Repository no se convierte en un “God object”?
 
@@ -265,7 +266,7 @@ Es una fachada deliberada para un dominio pequeño: agrupa operaciones de cinco 
 
 ### 55. ¿Por qué la lógica de vencimiento está en el modelo y no en un servicio?
 
-Porque es una regla del dominio: un socio conoce su membresía y su fecha de inicio, y el vencimiento se deriva de ambos. Ponerlo en el modelo evita duplicar la regla en cada controlador. Si hubiera reglas que coordinan varias entidades (pagar y renovar), ahí sí usaría un servicio.
+Porque es una regla del dominio: un socio conoce su membresía y su fecha de inicio, y el vencimiento se deriva de ambos. Ponerlo en el modelo evita duplicar la regla en la consola. Si hubiera reglas que coordinan varias entidades (pagar y renovar), ahí sí usaría un servicio.
 
 ### 56. ¿Por qué no hay login ni roles?
 
@@ -273,15 +274,15 @@ Porque el alcance de la EFT es la gestión del gimnasio, no la seguridad de usua
 
 ### 57. ¿Qué pasa si dos usuarios editan el mismo registro a la vez?
 
-La aplicación es de escritorio y está pensada para un usuario. La base protege la integridad con claves y restricciones, pero no hay bloqueo optimista. En un escenario multiusuario agregaría una columna `version` y validaría `UPDATE ... WHERE id = ? AND version = ?`, o usaría `SELECT ... FOR UPDATE`.
+La aplicación está pensada para un usuario en consola. La base protege la integridad con claves y restricciones, pero no hay bloqueo optimista. En un escenario multiusuario agregaría una columna `version` y validaría `UPDATE ... WHERE id = ? AND version = ?`, o usaría `SELECT ... FOR UPDATE`.
 
-### 58. ¿Por qué la UI de asistencias no tiene editar ni eliminar?
+### 58. ¿Por qué la consola de asistencias no permite editar ni eliminar?
 
-Porque la asistencia se registra como un evento histórico: se crea con fecha y hora del sistema y no debería editarse. El DAO sí implementa el CRUD completo. Si la pauta exigiera edición, agregaría un formulario y botones, pero perdería el sentido de “registro histórico”.
+Porque la asistencia se registra como un evento histórico: se crea con fecha y hora del sistema y no debería editarse. El DAO sí implementa el CRUD completo. Si la pauta exigiera edición, agregaría opciones al submenú de asistencias, pero perdería el sentido de “registro histórico”.
 
 ### 59. ¿Qué harías si la tabla tuviera millones de registros?
 
-Hoy el repositorio carga todo en memoria y filtra con streams; eso no escala. Cambiaría a consultas paginadas (`LIMIT/OFFSET` o claves), filtros en SQL con índices, un pool de conexiones y reportes agregados en la base. La UI cargaría páginas, no la tabla completa.
+Hoy el repositorio carga todo en memoria y filtra con streams; eso no escala. Cambiaría a consultas paginadas (`LIMIT/OFFSET` o claves), filtros en SQL con índices, un pool de conexiones y reportes agregados en la base. La consola mostraría páginas, no la tabla completa.
 
 ### 60. Si el docente te pide agregar un campo en vivo, ¿cómo lo harías?
 
@@ -290,8 +291,8 @@ Seguiría el flujo de capas:
 1. Agregar el atributo en el modelo y sus getters/setters.
 2. Agregar la columna en el script SQL (o un `ALTER TABLE`).
 3. Actualizar el `INSERT`, `UPDATE`, `SELECT` y el mapeo del DAO.
-4. Agregar el campo en el FXML y en el controlador del formulario.
-5. Mostrarlo en la tabla si corresponde.
-6. Ejecutar las pruebas y probar el flujo completo.
+4. Agregar la lectura del campo en `ConsolaGymFlow` con su validación en `Validador` o `FechaUtil`.
+5. Mostrarlo en las tablas y reportes si corresponde.
+6. Ejecutar las pruebas y probar el flujo completo en MySQL.
 
 Eso demuestra que entiendo la arquitectura y que puedo extenderla sin romper las capas.

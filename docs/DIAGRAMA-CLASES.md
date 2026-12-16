@@ -147,68 +147,69 @@ classDiagram
     AsistenciaDAOImpl --> DatabaseConnection
 ```
 
-## 3. Controladores y navegación
+## 3. Aplicación de consola y servicios
 
 ```mermaid
 classDiagram
-    class MainController {
+    class App {
+        +main(String[] args)
+    }
+
+    class ConsolaGymFlow {
         -GimnasioRepository repository
-        +mostrarInicio()
-        +mostrarSocios()
-        +mostrarMembresias()
-        +mostrarPagos()
-        +mostrarEntrenadores()
-        +mostrarReportes()
+        -LectorConsola lector
+        -PrintStream out
+        +iniciar()
+        -menuSocios()
+        -menuMembresias()
+        -menuPagos()
+        -menuAsistencias()
+        -menuEntrenadores()
+        -menuReportes()
     }
 
-    class RepositoryAware {
-        <<interface>>
-        +setRepository(GimnasioRepository)
+    class LectorConsola {
+        -Scanner scanner
+        -PrintStream out
+        +leerLinea(String) String
+        +leerEntero(String) int
+        +leerMonto(String, double) double
+        +leerFecha(String, LocalDate) LocalDate
+        +confirmar(String) boolean
     }
 
-    class Cargable {
-        <<interface>>
-        +cargarDatos()
+    class DatabaseConnection {
+        +getConnection() Connection
+        +close(AutoCloseable...) void
+        +probarConexion() void
     }
 
-    class SociosController
-    class SocioFormController
-    class MembresiasController
-    class MembresiaFormController
-    class PagosController
-    class PagoFormController
-    class EntrenadoresController
-    class EntrenadorFormController
-    class DashboardController
-    class ReportesController
+    class CsvUtil {
+        +escapar(String) String
+        +escribir(Path, List, List) void
+    }
 
-    MainController --> RepositoryAware
-    MainController --> Cargable
-    RepositoryAware <|.. SociosController
-    RepositoryAware <|.. MembresiasController
-    RepositoryAware <|.. PagosController
-    RepositoryAware <|.. EntrenadoresController
-    RepositoryAware <|.. DashboardController
-    RepositoryAware <|.. ReportesController
-    Cargable <|.. SociosController
-    Cargable <|.. MembresiasController
-    Cargable <|.. PagosController
-    Cargable <|.. EntrenadoresController
-    Cargable <|.. DashboardController
-    Cargable <|.. ReportesController
-    SociosController --> SocioFormController : abre modal
-    MembresiasController --> MembresiaFormController : abre modal
-    PagosController --> PagoFormController : abre modal
-    EntrenadoresController --> EntrenadorFormController : abre modal
+    class FechaUtil
+    class Validador
+
+    App --> DatabaseConnection : prueba conexión
+    App --> RepositoryFactory : crea repositorio
+    App --> ConsolaGymFlow : inicia
+    ConsolaGymFlow --> GimnasioRepository
+    ConsolaGymFlow --> LectorConsola
+    ConsolaGymFlow --> CsvUtil : exporta reportes
+    ConsolaGymFlow --> Validador
+    ConsolaGymFlow --> FechaUtil
 ```
 
 ## 4. Decisiones de diseño
 
 1. **Herencia**: `Persona` y `Membresia` son abstractas. `Socio` y `Entrenador` heredan de `Persona`; `MembresiaMensual` y `MembresiaAnual` heredan de `Membresia`.
-2. **Polimorfismo**: el precio final, la duración, los beneficios y el vencimiento se resuelven mediante métodos sobrescritos, sin `if` por tipo en los controladores.
-3. **Interfaces**: `GenericDAO<T>` define el contrato CRUD; `RepositoryAware` y `Cargable` desacoplan la navegación y la carga de datos.
-4. **Repository**: los controladores nunca instancian DAOs ni usan JDBC directamente. `RepositoryFactory` es el único punto de composición; en pruebas se inyectan DAOs en memoria.
+2. **Polimorfismo**: el precio final, la duración, los beneficios y el vencimiento se resuelven mediante métodos sobrescritos, sin `if` por tipo en la consola.
+3. **Interfaces**: `GenericDAO<T>` define el contrato CRUD y cada DAO específico agrega sus búsquedas (`buscarPorRut`, `listarPorSocio`).
+4. **Repository**: la consola nunca instancia DAOs ni usa JDBC directamente. `RepositoryFactory` es el único punto de composición; en pruebas se inyectan DAOs en memoria.
 5. **DAO**: cada implementación usa `PreparedStatement`, `try-with-resources` y mapeo explícito de `ResultSet`.
 6. **Excepciones**: `ValidacionException` para datos de entrada y `PersistenciaException` para errores de base de datos.
-7. **JavaFX**: vistas FXML con `fx:id` y `@FXML`, `ObservableList` con `FilteredList`/`SortedList` para filtros dinámicos y formularios modales para vistas secundarias.
+7. **Consola**: `App` verifica la conexión con `DatabaseConnection.probarConexion()`, crea el repositorio con `RepositoryFactory.crear()` e inicia `ConsolaGymFlow`. `LectorConsola` lee con `Scanner`, reintenta ante datos inválidos y detecta el fin de la entrada estándar (`FinEntrada`). Los reportes se exportan con `CsvUtil`.
 8. **Sustituibilidad**: los DAOs en memoria implementan las mismas interfaces que los JDBC, lo que permite probar el repositorio sin base de datos.
+9. **Persistencia MySQL**: MySQL Connector/J (`com.mysql.cj.jdbc.Driver`) se configura en `db.properties`; el script `database/gimnasio_db.sql` define el esquema y los datos de prueba.
