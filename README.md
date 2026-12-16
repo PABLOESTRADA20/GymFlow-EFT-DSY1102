@@ -93,7 +93,8 @@ La clase `DatabaseConnection` lee este archivo y centraliza la obtención de con
 1. `File > Open Project...` y selecciona la carpeta `GimnasioFT`.
 2. NetBeans detecta el `pom.xml` como proyecto Maven.
 3. Verifica que el JDK del proyecto sea **21**.
-4. Ejecuta con **Run Project (F6)**.
+4. Ejecuta con **Run Project (F6)**. El archivo `nbactions.xml` incluido configura esa acción para ejecutar `javafx:run`, el goal correcto para JavaFX.
+5. Si el proyecto ya estaba abierto antes de agregar `nbactions.xml`, ciérralo y vuelve a abrirlo. También puedes revisar `Project Properties > Actions > Run project`: debe decir `javafx:run`.
 
 ### 5.2 Desde consola (Maven Wrapper)
 
