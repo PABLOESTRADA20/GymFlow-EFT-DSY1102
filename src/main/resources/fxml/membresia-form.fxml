@@ -13,7 +13,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.gimnasio.controller.MembresiaFormController"
+      fx:controller="cl.gymflow.gimnasio.controller.MembresiaFormController"
       spacing="16" prefWidth="620" styleClass="form-card"
       stylesheets="@../css/styles.css">
     <padding>

@@ -10,7 +10,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.gimnasio.controller.DashboardController"
+            fx:controller="cl.gymflow.gimnasio.controller.DashboardController"
             fitToWidth="true" styleClass="scroll-pane">
     <content>
         <VBox spacing="18">

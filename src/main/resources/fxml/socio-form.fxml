@@ -14,7 +14,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.gimnasio.controller.SocioFormController"
+      fx:controller="cl.gymflow.gimnasio.controller.SocioFormController"
       spacing="16" prefWidth="720" styleClass="form-card"
       stylesheets="@../css/styles.css">
     <padding>

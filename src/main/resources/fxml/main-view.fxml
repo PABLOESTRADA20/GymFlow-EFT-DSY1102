@@ -11,7 +11,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.gimnasio.controller.MainController"
+            fx:controller="cl.gymflow.gimnasio.controller.MainController"
             prefWidth="1280" prefHeight="800"
             stylesheets="@../css/styles.css"
             styleClass="root-pane">

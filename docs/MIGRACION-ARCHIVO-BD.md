@@ -103,7 +103,7 @@ WHERE p.id_pago IS NULL;
 - `dao/GenericDAO.java` y las cinco interfaces DAO definen el contrato de persistencia.
 - `repository/GimnasioRepository.java` recibe las interfaces por constructor y no conoce JDBC.
 - `repository/RepositoryFactory.java` es el único punto que instancia las implementaciones concretas.
-- `src/test/java/cl/duoc/gimnasio/dao/memoria/` contiene los cinco DAO en memoria.
+- `src/test/java/cl/gymflow/gimnasio/dao/memoria/` contiene los cinco DAO en memoria.
 - `GimnasioRepositoryInyeccionTest` ejecuta las reglas del repositorio sin base de datos.
 - `database/gimnasio_db.sql` y `docs/MER.md` documentan el modelo destino y su normalización.
 

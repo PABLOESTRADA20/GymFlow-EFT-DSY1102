@@ -158,7 +158,7 @@ GimnasioFT/
 │   └── CHEATSHEET-DEFENSA.md        Resumen de una página para imprimir
 ├── src/main/java/
 │   ├── module-info.java             Módulo JavaFX (opens/exports)
-│   └── cl/duoc/gimnasio/
+│   └── cl/gymflow/gimnasio/
 │       ├── App.java                 Punto de entrada JavaFX
 │       ├── controller/              Controladores MVC (FXML)
 │       ├── dao/                     Interfaces DAO
@@ -173,7 +173,7 @@ GimnasioFT/
 │   ├── css/styles.css               Estilos de la interfaz
 │   ├── fxml/                        Vistas FXML
 │   └── db.properties                Configuración JDBC
-├── src/test/java/cl/duoc/gimnasio/
+├── src/test/java/cl/gymflow/gimnasio/
 │   ├── dao/memoria/                 DAOs en memoria para pruebas sin BD
 │   └── repository/                  Pruebas de inyección y reglas de negocio
 └── pom.xml
@@ -226,7 +226,7 @@ Los RUT de prueba son válidos y pueden utilizarse para demostrar las validacion
 
 ## 11. Flujo de trabajo Git
 
-- `main`: rama estable con la entrega final (tags `v1.0.0`, `v1.1.0` y `v1.1.1`).
+- `main`: rama estable con la entrega final (tags `v1.0.0`, `v1.1.0`, `v1.1.1` y `v1.2.0`).
 - `feature/exportar-reportes`: rama de la exportación CSV, integrada con `merge --no-ff`.
 - `feature/inyeccion-dao`: rama de la inyección de DAOs, factory y pruebas en memoria, integrada con `merge --no-ff`.
 - Repositorio público: <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>.

@@ -117,7 +117,7 @@ Con `Validador`: RUT con módulo 11, nombres, email, teléfono, fechas y montos.
 
 ### 23. ¿Para qué sirve `module-info.java` y por qué los `opens`?
 
-Declara el módulo `cl.duoc.gimnasio`, requiere JavaFX, `java.sql`, `java.logging` y el driver de MariaDB, y exporta el paquete principal. Los `opens` permiten que JavaFX/FXML accedan por reflexión a controladores, modelo y DTO; sin ellos, la inyección de `@FXML` falla.
+Declara el módulo `cl.gymflow.gimnasio`, requiere JavaFX, `java.sql`, `java.logging` y el driver de MariaDB, y exporta el paquete principal. Los `opens` permiten que JavaFX/FXML accedan por reflexión a controladores, modelo y DTO; sin ellos, la inyección de `@FXML` falla.
 
 ### 24. ¿Cómo manejas eventos y formularios modales?
 
@@ -210,7 +210,7 @@ Con `RepositorySmokeTest`, habilitado con `-Ddb.test=true`. Lista socios, membre
 
 ### 44. ¿Cuántos commits, ramas y tags tiene el repositorio?
 
-**23 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0`, `v1.1.0` y `v1.1.1`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
+**24 commits** en `main`, dos ramas (`feature/exportar-reportes` con tres commits y `feature/inyeccion-dao`) fusionadas con `merge --no-ff`, y los tags `v1.0.0`, `v1.1.0`, `v1.1.1` y `v1.2.0`. El historial muestra la evolución por capas: configuración, modelo, utilidades, persistencia, DAO, repositorio, controladores, UI, pruebas y documentación. El repositorio es público en GitHub.
 
 ### 45. ¿Qué contiene el ZIP de entrega?
 

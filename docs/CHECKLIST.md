@@ -61,7 +61,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 | Patrón DAO | ✅ | Interfaces + implementaciones JDBC. |
 | Patrón Repository | ✅ | `GimnasioRepository` encapsula los DAO; los controladores solo usan el repositorio. |
 | Inyección de dependencias | ✅ | `GimnasioRepository` recibe las interfaces DAO; `RepositoryFactory` es el único punto que instancia las implementaciones JDBC. |
-| Segunda implementación DAO | ✅ | `src/test/java/cl/duoc/gimnasio/dao/memoria/` implementa los cinco DAO sin base de datos. |
+| Segunda implementación DAO | ✅ | `src/test/java/cl/gymflow/gimnasio/dao/memoria/` implementa los cinco DAO sin base de datos. |
 | CRUD completo | ✅ | Socios, membresías, pagos y entrenadores; asistencias con listado/registro y DAO completo. |
 
 ## 6. Interfaz y funcionalidades
@@ -95,7 +95,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 |---|---|---|
 | Repositorio Git | ✅ | Historial con commits descriptivos y dos ramas de funcionalidad fusionadas con `--no-ff`. |
 | Repositorio público | ✅ | <https://github.com/PABLOESTRADA20/GymFlow-EFT-DSY1102>. |
-| Tag de versión | ✅ | `v1.1.1` sobre el commit final; `v1.1.0` y `v1.0.0` en entregas anteriores. |
+| Tag de versión | ✅ | `v1.2.0` sobre el commit final; `v1.1.1`, `v1.1.0` y `v1.0.0` en entregas anteriores. |
 | ZIP con historial `.git` | ✅ | Archivo `GymFlow-EFT-DSY1102.zip` generado al finalizar. |
 | README | ✅ | `README.md` con instalación, configuración y ejecución. |
 | Guía de defensa | ✅ | `docs/GUIA-DEFENSA.md`, `docs/PREGUNTAS-DEFENSA.md` y `docs/CHEATSHEET-DEFENSA.md`. |
