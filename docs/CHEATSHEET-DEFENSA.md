@@ -77,6 +77,7 @@ java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar target\gimnasio-ft-2
 - Base no existe → importar `database/gimnasio_db.sql`.
 - No conecta → revisar usuario/clave en `db.properties` y que el puerto sea 3306.
 - App no inicia → ejecutar con JDK 21: `.\mvnw.cmd clean compile exec:java` o el JAR generado.
+- En NetBeans, F6 usa el `nbactions.xml` incluido (`process-classes` + `exec:exec`); escribir las opciones directamente en la pestaña Output.
 - Acentos raros en Windows → usar `java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar ...`.
 - Sin internet → `.\mvnw.cmd -o` si las dependencias ya están en caché.
 - Poco tiempo → demo de 8 minutos: resumen, socios, ficha con pago/asistencia, reportes, código.

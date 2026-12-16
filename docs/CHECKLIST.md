@@ -8,7 +8,7 @@ Mapeo entre los requisitos de la pauta EFT DSY1102 y la implementación entregad
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Proyecto compila y ejecuta | ✅ | `mvnw.cmd clean compile exec:java`; Run Project (F6) en NetBeans ejecuta `compile` + `exec:java` gracias a `nbactions.xml`; también `java -jar target/gimnasio-ft-2.0.0.jar`. |
+| Proyecto compila y ejecuta | ✅ | `mvnw.cmd clean compile exec:java`; Run Project (F6) en NetBeans ejecuta `process-classes` + `exec:exec` con `nbactions.xml` (probado en NetBeans 32); también `java -jar target/gimnasio-ft-2.0.0.jar`. |
 | Conexión a base de datos | ✅ | `DatabaseConnection`, `db.properties`, `database/gimnasio_db.sql`. |
 | Caso de negocio coherente | ✅ | Gestión de gimnasio: socios, membresías, pagos, entrenadores, asistencias y reportes. |
 | Interfaz en JavaFX + FXML | ⚠️ Reemplazado | Se eliminaron JavaFX, FXML, CSS y controladores; la interfaz es de consola (`consola/ConsolaGymFlow.java`). |
