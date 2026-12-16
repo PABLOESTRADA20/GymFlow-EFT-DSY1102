@@ -1,32 +1,35 @@
 package cl.gymflow.gimnasio;
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+import cl.gymflow.gimnasio.consola.ConsolaGymFlow;
+import cl.gymflow.gimnasio.database.DatabaseConnection;
+import cl.gymflow.gimnasio.repository.GimnasioRepository;
+import cl.gymflow.gimnasio.repository.RepositoryFactory;
+
+import java.sql.SQLException;
+import java.util.Scanner;
 
 /**
- * Punto de entrada de la aplicación GymFlow.
+ * Punto de entrada de GymFlow (aplicación de consola).
  */
-public class App extends Application {
+public final class App {
 
-    @Override
-    public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/main-view.fxml"));
-        Parent root = loader.load();
-
-        Scene scene = new Scene(root, 1280, 800);
-        scene.getStylesheets().add(App.class.getResource("/css/styles.css").toExternalForm());
-
-        stage.setTitle("GymFlow - Gestión de Gimnasio");
-        stage.setMinWidth(1100);
-        stage.setMinHeight(700);
-        stage.setScene(scene);
-        stage.show();
+    private App() {
     }
 
     public static void main(String[] args) {
-        launch(args);
+        try {
+            DatabaseConnection.probarConexion();
+        } catch (SQLException | ExceptionInInitializerError e) {
+            System.out.println("No se pudo conectar a MySQL.");
+            System.out.println("Verifica que el servicio MySQL de XAMPP esté iniciado, que la base");
+            System.out.println("gimnasio_db exista y que los datos de db.properties sean correctos.");
+            System.out.println("Detalle: " + e.getMessage());
+            return;
+        }
+
+        GimnasioRepository repository = RepositoryFactory.crear();
+        try (Scanner scanner = new Scanner(System.in)) {
+            new ConsolaGymFlow(repository, scanner, System.out).iniciar();
+        }
     }
 }

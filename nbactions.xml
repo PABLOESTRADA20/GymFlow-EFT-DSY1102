@@ -3,7 +3,8 @@
     <action>
         <actionName>run</actionName>
         <goals>
-            <goal>javafx:run</goal>
+            <goal>compile</goal>
+            <goal>exec:java</goal>
         </goals>
     </action>
 </actions>

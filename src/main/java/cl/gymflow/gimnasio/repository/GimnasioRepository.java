@@ -25,7 +25,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * Repositorio central. Los controladores solo interactúan con esta clase;
+ * Repositorio central. La capa de consola solo interactúa con esta clase;
  * recibe las interfaces DAO y no conoce las implementaciones concretas.
  */
 public class GimnasioRepository {

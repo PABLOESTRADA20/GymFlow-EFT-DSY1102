@@ -24,7 +24,7 @@ public final class DatabaseConnection {
                 throw new IllegalStateException("No se encontró el archivo db.properties en resources.");
             }
             CONFIG.load(input);
-            String driver = CONFIG.getProperty("db.driver", "org.mariadb.jdbc.Driver");
+            String driver = CONFIG.getProperty("db.driver", "com.mysql.cj.jdbc.Driver");
             Class.forName(driver);
         } catch (IOException | ClassNotFoundException e) {
             throw new ExceptionInInitializerError(
